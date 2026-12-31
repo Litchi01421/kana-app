@@ -1,0 +1,11 @@
+v3.8.0 (versionCode 20)
+
+Added
+· N5 sentences: a set of common N5 sentences with written form (kanji included), full kana reading, romaji, and Chinese/English meanings, browsable line by line.
+· N5 kanji and stroke order: a set of N5 characters with on'yomi/kun'yomi readings, meanings, and example words. Stroke order uses real KanjiVG paths, drawn stroke by stroke and replayable, with a character-to-reading quiz.
+· Voice tones and slow playback: offline Standard/Cute/Bochan voices and a slow-speed mode, switchable and saved in settings; no network or voice pack download.
+
+Reliability
+· Stronger automated tests, static checks, and the coverage gate for sentences, kanji strokes, and voice/slow settings.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP.

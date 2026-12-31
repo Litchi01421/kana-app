@@ -1,0 +1,250 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:AppRoot.kt$@Composable fun AppRoot(units: List&lt;KanaUnit&gt;, repo: Repo, speaker: Speaker, voice: Voice, backupHooks: BackupHooks? = null)</ID>
+    <ID>CyclomaticComplexMethod:Backup.kt$Backup$fun decode(raw: String): Snapshot</ID>
+    <ID>CyclomaticComplexMethod:Backup.kt$Backup$private fun cardError(c: CardState): Detail?</ID>
+    <ID>CyclomaticComplexMethod:Cast.kt$fun clipOf(actor: Actor, act: Act): String?</ID>
+    <ID>CyclomaticComplexMethod:ChannelMastery.kt$ChannelMastery$fun rowWeaknesses( units: List&lt;KanaUnit&gt;, logs: List&lt;WrongDrill.Log&gt;, minAttempts: Int = MIN_ATTEMPTS, limit: Int = ROW_LIMIT, ): List&lt;RowWeakness&gt;</ID>
+    <ID>CyclomaticComplexMethod:Confusables.kt$Confusables$fun validate(units: List&lt;KanaUnit&gt;): List&lt;String&gt;</ID>
+    <ID>CyclomaticComplexMethod:DictationScreen.kt$@Composable fun DictationScreen( units: List&lt;KanaUnit&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, onBack: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:GamesE2eTest.kt$GamesE2eTest$@Test fun memory_solver_clears_all_pairs_and_records_best()</ID>
+    <ID>CyclomaticComplexMethod:GamesScreen.kt$@Composable private fun MatchGameScreen( units: List&lt;KanaUnit&gt;, pool: List&lt;KanaUnit&gt;, onExit: () -&gt; Unit, onFinish: (stars: Int) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:GamesScreen.kt$@Composable private fun MemoryGameScreen( pool: List&lt;KanaUnit&gt;, onExit: () -&gt; Unit, onFinish: (stars: Int) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:GamesScreen.kt$@Composable private fun MoleGameScreen( units: List&lt;KanaUnit&gt;, pool: List&lt;KanaUnit&gt;, speaker: Speaker, speakEnabled: Boolean, onExit: () -&gt; Unit, onFinish: (stars: Int) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:KanjiSession.kt$@Composable fun KanjiSessionScreen( kanji: List&lt;KanjiUnit&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, onExit: () -&gt; Unit, onDone: (SessionResult) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:KawaiiArt.kt$@Composable fun KawaiiButton( text: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, variant: WaButtonVariant = WaButtonVariant.Primary, height: Dp = WaSize.primaryHeight, enabled: Boolean = true, fillWidth: Boolean = false, )</ID>
+    <ID>CyclomaticComplexMethod:KawaiiArt.kt$@Composable private fun LegacyFoxMascot(modifier: Modifier = Modifier, mood: FoxMood = FoxMood.HAPPY)</ID>
+    <ID>CyclomaticComplexMethod:L10n.kt$fun backupErrorText(res: Resources, code: String, args: List&lt;Any&gt; = emptyList()): String</ID>
+    <ID>CyclomaticComplexMethod:ParentReportScreen.kt$@Composable fun ParentReportScreen( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, repo: Repo, wrongDrill: List&lt;Card&gt; = emptyList(), onStartDrill: () -&gt; Unit = {}, onStartWeakDrill: (List&lt;Card&gt;) -&gt; Unit = {}, onBack: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:Romaji.kt$Romaji$fun of(text: String): String</ID>
+    <ID>CyclomaticComplexMethod:SessionBuilder.kt$SessionBuilder$fun build( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, now: Long, newLimit: Int, reviewLimit: Int, size: Int = 20, ): List&lt;Card&gt;</ID>
+    <ID>CyclomaticComplexMethod:SessionPlanner.kt$SessionPlanner$fun plan( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, now: Long, newLimit: Int, reviewLimit: Int, size: Int = 20, recentAccuracy: Double = 0.85, ): Plan</ID>
+    <ID>CyclomaticComplexMethod:SessionScreen.kt$@Composable fun SessionScreen( cards: List&lt;Card&gt;, units: Map&lt;String, KanaUnit&gt;, allUnits: List&lt;KanaUnit&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, /** * v3.5.0 专项会话（错题小复习 / 家长报告弱项专项）传 false：不写 card_state、不写 review_log * （不改变卡片调度、今日正确率、连续天数与自适应新卡量），只在 events 追加带 drill=true 的 ANSWER 事件。 */ persistFsrs: Boolean = true, onExit: () -&gt; Unit, onDone: (SessionResult) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:SessionScreen.kt$@Composable private fun AudioCard( unit: KanaUnit, answered: Boolean?, allUnits: List&lt;KanaUnit&gt;, speaker: Speaker, isNew: Boolean, combo: Int, speakEnabled: Boolean, onAnswer: (KanaUnit) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:SessionScreen.kt$@Composable private fun FeedbackPanel( answered: Boolean?, stars: Int, message: String, advice: String, originHint: String?, word: VocabWord?, wordLabel: String, onSpeakWord: (VocabWord) -&gt; Unit, metrics: List&lt;Float&gt;?, hints: List&lt;StrokeEvaluator.StrokeHint&gt; = emptyList(), isLast: Boolean, skill: Skill, unitChar: String, onNext: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:SessionScreen.kt$@Composable private fun RecogCard( unit: KanaUnit, answered: Boolean?, allUnits: List&lt;KanaUnit&gt;, speaker: Speaker, isNew: Boolean, combo: Int, onAnswer: (KanaUnit) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:SettingsScreen.kt$@Composable fun SettingsScreen( newLimit: Int, reviewLimit: Int, speakEnabled: Boolean, ttsAvailable: Boolean, audioCount: Int, autoplay: Boolean, bgmEnabled: Boolean, sfxEnabled: Boolean, reduceMotion: Boolean, pendingEvents: Int, totalEvents: Int, packId: String, version: String, backup: BackupUiState, diagnostics: DiagnosticsUiState, export: ExportUiState, language: AppLanguage, onLanguage: (AppLanguage) -&gt; Unit, onNewLimit: (Int) -&gt; Unit, onReviewLimit: (Int) -&gt; Unit, onSpeakToggle: (Boolean) -&gt; Unit, onTrySpeak: () -&gt; Unit, onAutoplayToggle: (Boolean) -&gt; Unit, onReduceMotionToggle: (Boolean) -&gt; Unit, onBgmToggle: (Boolean) -&gt; Unit, onSfxToggle: (Boolean) -&gt; Unit, voice: String, slow: Boolean, onVoice: (String) -&gt; Unit, onSlow: (Boolean) -&gt; Unit, onOpenParentReport: () -&gt; Unit, onExportBackup: () -&gt; Unit, onImportBackup: () -&gt; Unit, onApplyImport: (Boolean) -&gt; Unit, onDismissImport: () -&gt; Unit, onDismissImportError: () -&gt; Unit, onExportDiagnostics: () -&gt; Unit, onExportAnki: () -&gt; Unit, onExportCsv: () -&gt; Unit, onImportPackSample: () -&gt; Unit, onImportPackFile: () -&gt; Unit, onDismissPackError: () -&gt; Unit, onClearPack: () -&gt; Unit, onSync: () -&gt; String, onReset: () -&gt; Unit, onBack: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:StrokeEvaluator.kt$StrokeEvaluator$fun evaluate(user: List&lt;List&lt;Pt&gt;&gt;, guide: List&lt;List&lt;Pt&gt;&gt;, canvas: Float = 255f): Result</ID>
+    <ID>CyclomaticComplexMethod:TheaterDirector.kt$Director$fun shot(kind: BeatKind, tRaw: Float): Shot</ID>
+    <ID>CyclomaticComplexMethod:TheaterScreen.kt$@Composable private fun StageView( ep: Episode, beat: Beat, kind: BeatKind, t: Float, speaking: Boolean, animating: Boolean, modifier: Modifier, )</ID>
+    <ID>CyclomaticComplexMethod:TheaterScreen.kt$@Composable private fun TheaterPlayer( ep: Episode, auto: Boolean, speak: Boolean, speed: Int, voice: Voice, onSpeakToggle: (Boolean) -&gt; Unit, onAutoToggle: (Boolean) -&gt; Unit, onSpeed: (Int) -&gt; Unit, onFinished: () -&gt; Unit, onNext: () -&gt; Unit, onExit: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:WordSession.kt$@Composable fun WordSessionScreen( words: List&lt;N5Word&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, onExit: () -&gt; Unit, onDone: (SessionResult) -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:WriteScreen.kt$@Composable fun WriteScreen( units: List&lt;KanaUnit&gt;, initialUnit: KanaUnit?, speaker: Speaker, speakEnabled: Boolean = true, onBack: () -&gt; Unit, )</ID>
+    <ID>CyclomaticComplexMethod:Writing.kt$@Composable fun KanaPad( unit: KanaUnit, state: WritingState, modifier: Modifier = Modifier, reveal: Float = 1f, highlightNext: Boolean = true, showBadges: Boolean = true, highlightStrokes: Set&lt;Int&gt; = emptySet(), )</ID>
+    <ID>CyclomaticComplexMethod:WrongDrill.kt$WrongDrill$fun choose( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, logs: List&lt;Log&gt;, now: Long, zone: ZoneId = ZoneId.systemDefault(), lookbackDays: Int = LOOKBACK_DAYS, leechLapses: Int = LEECH_LAPSES, max: Int = MAX_CARDS, ): List&lt;Card&gt;</ID>
+    <ID>FunctionNaming:AppRoot.kt$@Composable fun AppRoot(units: List&lt;KanaUnit&gt;, repo: Repo, speaker: Speaker, voice: Voice, backupHooks: BackupHooks? = null)</ID>
+    <ID>FunctionNaming:Cast.kt$@Composable fun KanaActor( actor: Actor, act: Act, modifier: Modifier = Modifier, flip: Boolean = false, playing: Boolean = true, )</ID>
+    <ID>FunctionNaming:Cast.kt$@Composable fun KanaStageActor( actor: Actor, act: Act, modifier: Modifier = Modifier, flip: Boolean = false, playing: Boolean = true, )</ID>
+    <ID>FunctionNaming:ChartScreen.kt$@Composable fun ChartScreen( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, speaker: Speaker, onWrite: (KanaUnit) -&gt; Unit = {}, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ChartScreen.kt$@Composable private fun ConfusableCompareDialog( script: String, units: List&lt;KanaUnit&gt;, speaker: Speaker, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ChartScreen.kt$@Composable private fun KanaDetailDialog( u: KanaUnit, states: Map&lt;String, CardState&gt;, now: Long, speaker: Speaker, onWrite: () -&gt; Unit, onDismiss: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ChartScreen.kt$@Composable private fun KanaTile( u: KanaUnit, states: Map&lt;String, CardState&gt;, now: Long, tone: WaTone, modifier: Modifier, onClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ChartScreen.kt$@Composable private fun SegItem(label: String, kana: String, active: Boolean, modifier: Modifier, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ConsentScreen.kt$@Composable fun ConsentScreen(onAgree: () -&gt; Unit, onExit: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ConsentScreen.kt$@Composable fun KanaGate( units: List&lt;KanaUnit&gt;, repo: Repo, speaker: Speaker, voice: Voice, onExit: () -&gt; Unit, backupHooks: BackupHooks? = null, )</ID>
+    <ID>FunctionNaming:ConsentScreen.kt$@Composable private fun LegalScreen(kind: Int, onBack: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:DictationScreen.kt$@Composable fun DictationScreen( units: List&lt;KanaUnit&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:DictationScreen.kt$@Composable private fun DictationComplete(onBack: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:FrameAnim.kt$@Composable fun FrameActor( clip: String, modifier: Modifier = Modifier, playing: Boolean = true, speed: Float = 1f, contentScale: ContentScale = ContentScale.Fit, colorFilter: ColorFilter? = null, contentDescription: String? = null, alignment: Alignment = Alignment.BottomCenter, flip: Boolean = false, blend: Float = 0.30f, )</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable fun GamesScreen( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun GameCard( kind: GameKind, tone: WaTone, best: Int, badge: @Composable () -&gt; Unit, onClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun GameProgressBar(progress: Float)</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun GameResultScreen( title: String, stars: Int, statLine: String, encourage: String, onAgain: () -&gt; Unit, onExit: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun GameTile( text: String, bg: Color, fg: Color, modifier: Modifier, fontSize: TextUnit = 34.sp, borderColor: Color = Wa.c.ink, enabled: Boolean = true, onClick: (() -&gt; Unit)? = null, )</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun GamesHub( units: List&lt;KanaUnit&gt;, pool: List&lt;KanaUnit&gt;, bestStars: (GameKind) -&gt; Int, onStart: (GameKind) -&gt; Unit, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun KauaiLegendDot(label: String, bg: Color, fg: Color)</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun MatchGameScreen( units: List&lt;KanaUnit&gt;, pool: List&lt;KanaUnit&gt;, onExit: () -&gt; Unit, onFinish: (stars: Int) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun MemoryGameScreen( pool: List&lt;KanaUnit&gt;, onExit: () -&gt; Unit, onFinish: (stars: Int) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:GamesScreen.kt$@Composable private fun MoleGameScreen( units: List&lt;KanaUnit&gt;, pool: List&lt;KanaUnit&gt;, speaker: Speaker, speakEnabled: Boolean, onExit: () -&gt; Unit, onFinish: (stars: Int) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:HomeScreen.kt$@Composable fun HomeScreen( ui: HomeUi, onStart: () -&gt; Unit, onChart: () -&gt; Unit, onStats: () -&gt; Unit, onWrite: () -&gt; Unit, onGames: () -&gt; Unit, onTheater: () -&gt; Unit, onSettings: () -&gt; Unit, onWords: () -&gt; Unit, onDictate: () -&gt; Unit, onSentences: () -&gt; Unit, onKanji: () -&gt; Unit, lastSession: SessionResult? = null, )</ID>
+    <ID>FunctionNaming:HomeScreen.kt$@Composable private fun HomeStatCard(modifier: Modifier, label: String, value: String, hint: String, tone: WaTone)</ID>
+    <ID>FunctionNaming:KanjiScreen.kt$@Composable fun KanjiScreen( kanji: List&lt;KanjiUnit&gt;, states: Map&lt;String, CardState&gt;, speaker: Speaker, onStartQuiz: () -&gt; Unit, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:KanjiScreen.kt$@Composable private fun KanjiButtonRow(onStartQuiz: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:KanjiScreen.kt$@Composable private fun KanjiDetailCard( kanji: KanjiUnit, onListen: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:KanjiScreen.kt$@Composable private fun KanjiRow( kanji: KanjiUnit, active: Boolean, learned: Boolean, onClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:KanjiScreen.kt$@Composable private fun KanjiStrokeDemo(kanji: KanjiUnit, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:KanjiSession.kt$@Composable fun KanjiSessionScreen( kanji: List&lt;KanjiUnit&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, onExit: () -&gt; Unit, onDone: (SessionResult) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:KanjiSession.kt$@Composable private fun KanjiFeedback( answered: Boolean, stars: Int, message: String, isLast: Boolean, onNext: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:KanjiSession.kt$@Composable private fun KanjiSessionComplete( correct: Int, total: Int, stars: Int, onExit: () -&gt; Unit, onFinish: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun DarumaDoll(modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun FoxMascot(modifier: Modifier = Modifier, mood: FoxMood = FoxMood.HAPPY)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun FujiScene(modifier: Modifier = Modifier, showTorii: Boolean = true)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KanaTrace( strokes: List&lt;List&lt;Pt&gt;&gt;, modifier: Modifier = Modifier, color: Color = Wa.c.textSecondary, strokeWidth: Dp = 6.dp, showStartDots: Boolean = false, reveal: Float = 1f, dotColor: Color = Wa.c.brand, )</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.() -&gt; Unit)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiButton( text: String, onClick: () -&gt; Unit, modifier: Modifier = Modifier, variant: WaButtonVariant = WaButtonVariant.Primary, height: Dp = WaSize.primaryHeight, enabled: Boolean = true, fillWidth: Boolean = false, )</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiCard( modifier: Modifier = Modifier, fill: Color = Wa.c.container, brush: Brush? = null, padding: PaddingValues = PaddingValues(WaSize.gapLg), onClick: (() -&gt; Unit)? = null, content: @Composable ColumnScope.() -&gt; Unit, )</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiCell( title: String, modifier: Modifier = Modifier, subtitle: String? = null, icon: ImageVector, tone: WaTone = WaTone.Brand, onClick: (() -&gt; Unit)? = null, )</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiDivider(modifier: Modifier = Modifier, inset: Dp = 14.dp)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiIconButton( icon: ImageVector, contentDescription: String?, onClick: () -&gt; Unit, modifier: Modifier = Modifier, bg: Color = Wa.c.container, tint: Color = Wa.c.textPrimary, size: Dp = 48.dp, borderColor: Color = Wa.c.ink, )</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiNavBar( title: String, modifier: Modifier = Modifier, onBack: (() -&gt; Unit)? = null, trailing: @Composable (() -&gt; Unit)? = null, )</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiProgress( progress: Float, modifier: Modifier = Modifier, height: Dp = 14.dp, color: Color = Wa.c.brand, track: Color = Wa.c.containerAlt, )</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiSectionTitle(title: String, modifier: Modifier = Modifier, subtitle: String? = null)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiStars(stars: Int, modifier: Modifier = Modifier, total: Int = 3, size: Int = 20)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun KawaiiTag(text: String, modifier: Modifier = Modifier, tone: WaTone = WaTone.Brand)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable fun SpeechBubble(text: String, modifier: Modifier = Modifier, bg: Color = Wa.c.container)</ID>
+    <ID>FunctionNaming:KawaiiArt.kt$@Composable private fun LegacyFoxMascot(modifier: Modifier = Modifier, mood: FoxMood = FoxMood.HAPPY)</ID>
+    <ID>FunctionNaming:L10n.kt$@Composable fun LocalizedDialog( onDismissRequest: () -&gt; Unit, properties: DialogProperties = DialogProperties(), content: @Composable () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:L10n.kt$@SuppressLint("AppBundleLocaleChanges") @Composable fun ProvideAppLanguage(language: AppLanguage, content: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:ParentGate.kt$@Composable fun ParentGatePanel( qa: Pair&lt;String, Int&gt;, onVerified: () -&gt; Unit, modifier: Modifier = Modifier, onCancel: (() -&gt; Unit)? = null, )</ID>
+    <ID>FunctionNaming:ParentReportScreen.kt$@Composable fun ParentReportScreen( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, repo: Repo, wrongDrill: List&lt;Card&gt; = emptyList(), onStartDrill: () -&gt; Unit = {}, onStartWeakDrill: (List&lt;Card&gt;) -&gt; Unit = {}, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ParentReportScreen.kt$@Composable private fun ReportStat(label: String, value: String, hint: String, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:SentenceScreen.kt$@Composable fun SentenceScreen( sentences: List&lt;N5Sentence&gt;, states: Map&lt;String, CardState&gt;, speaker: Speaker, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SentenceScreen.kt$@Composable private fun SentenceRow( sentence: N5Sentence, learned: Boolean, onListen: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable fun SessionScreen( cards: List&lt;Card&gt;, units: Map&lt;String, KanaUnit&gt;, allUnits: List&lt;KanaUnit&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, /** * v3.5.0 专项会话（错题小复习 / 家长报告弱项专项）传 false：不写 card_state、不写 review_log * （不改变卡片调度、今日正确率、连续天数与自适应新卡量），只在 events 追加带 drill=true 的 ANSWER 事件。 */ persistFsrs: Boolean = true, onExit: () -&gt; Unit, onDone: (SessionResult) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable fun SessionSummaryScreen(correct: Int, total: Int, seconds: Long, stars: Int, onDone: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable private fun AudioCard( unit: KanaUnit, answered: Boolean?, allUnits: List&lt;KanaUnit&gt;, speaker: Speaker, isNew: Boolean, combo: Int, speakEnabled: Boolean, onAnswer: (KanaUnit) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable private fun FeedbackPanel( answered: Boolean?, stars: Int, message: String, advice: String, originHint: String?, word: VocabWord?, wordLabel: String, onSpeakWord: (VocabWord) -&gt; Unit, metrics: List&lt;Float&gt;?, hints: List&lt;StrokeEvaluator.StrokeHint&gt; = emptyList(), isLast: Boolean, skill: Skill, unitChar: String, onNext: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable private fun PetalBurst(trigger: Int, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable private fun RecogCard( unit: KanaUnit, answered: Boolean?, allUnits: List&lt;KanaUnit&gt;, speaker: Speaker, isNew: Boolean, combo: Int, onAnswer: (KanaUnit) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable private fun RowScope.MetricBar(label: String, value: Float)</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable private fun SummaryStat(label: String, value: String, unit: String?)</ID>
+    <ID>FunctionNaming:SessionScreen.kt$@Composable private fun WriteCard( unit: KanaUnit, answered: Boolean?, highlightStrokes: Set&lt;Int&gt; = emptySet(), onScored: (StrokeEvaluator.Result) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SettingsScreen.kt$@Composable fun SettingsScreen( newLimit: Int, reviewLimit: Int, speakEnabled: Boolean, ttsAvailable: Boolean, audioCount: Int, autoplay: Boolean, bgmEnabled: Boolean, sfxEnabled: Boolean, reduceMotion: Boolean, pendingEvents: Int, totalEvents: Int, packId: String, version: String, backup: BackupUiState, diagnostics: DiagnosticsUiState, export: ExportUiState, language: AppLanguage, onLanguage: (AppLanguage) -&gt; Unit, onNewLimit: (Int) -&gt; Unit, onReviewLimit: (Int) -&gt; Unit, onSpeakToggle: (Boolean) -&gt; Unit, onTrySpeak: () -&gt; Unit, onAutoplayToggle: (Boolean) -&gt; Unit, onReduceMotionToggle: (Boolean) -&gt; Unit, onBgmToggle: (Boolean) -&gt; Unit, onSfxToggle: (Boolean) -&gt; Unit, voice: String, slow: Boolean, onVoice: (String) -&gt; Unit, onSlow: (Boolean) -&gt; Unit, onOpenParentReport: () -&gt; Unit, onExportBackup: () -&gt; Unit, onImportBackup: () -&gt; Unit, onApplyImport: (Boolean) -&gt; Unit, onDismissImport: () -&gt; Unit, onDismissImportError: () -&gt; Unit, onExportDiagnostics: () -&gt; Unit, onExportAnki: () -&gt; Unit, onExportCsv: () -&gt; Unit, onImportPackSample: () -&gt; Unit, onImportPackFile: () -&gt; Unit, onDismissPackError: () -&gt; Unit, onClearPack: () -&gt; Unit, onSync: () -&gt; String, onReset: () -&gt; Unit, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SettingsScreen.kt$@Composable private fun ChoiceChip(label: String, active: Boolean, modifier: Modifier = Modifier, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:SettingsScreen.kt$@Composable private fun ExportCard( export: ExportUiState, onExportAnki: () -&gt; Unit, onExportCsv: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SettingsScreen.kt$@Composable private fun ImportConfirmDialog( p: PendingImport, onCancel: () -&gt; Unit, onMerge: () -&gt; Unit, onReplace: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:SettingsScreen.kt$@Composable private fun InfoRow(k: String, v: String)</ID>
+    <ID>FunctionNaming:SettingsScreen.kt$@Composable private fun PackCard( export: ExportUiState, onImportSample: () -&gt; Unit, onImportFile: () -&gt; Unit, onClearPack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ShinChan.kt$@Composable fun CrayonFrame( modifier: Modifier = Modifier, fill: Color = Color.White, accent: Color = Shin.Butter, corner: Int = 20, content: @Composable () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ShinChan.kt$@Composable fun HomeHero(modifier: Modifier = Modifier, bubble: String? = null)</ID>
+    <ID>FunctionNaming:ShinChan.kt$@Composable fun Mascot( modifier: Modifier = Modifier, clip: String = "idle", playing: Boolean = true, contentScale: ContentScale = ContentScale.Fit, )</ID>
+    <ID>FunctionNaming:ShinChan.kt$@Composable fun ShinBubble( modifier: Modifier = Modifier, tailLeft: Boolean = true, fill: Color = Color.White, content: @Composable () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:ShinChan.kt$@Composable fun ShinEmptyState(title: String, hint: String, modifier: Modifier = Modifier)</ID>
+    <ID>FunctionNaming:ShinChan.kt$@Composable fun ShinLoading(modifier: Modifier = Modifier, text: String = "ちょっと まってね…")</ID>
+    <ID>FunctionNaming:ShinChan.kt$@Composable fun ShinSticker( text: String, modifier: Modifier = Modifier, color: Color = Shin.Butter, textColor: Color = Shin.Ink, )</ID>
+    <ID>FunctionNaming:StatsScreen.kt$@Composable fun StatsScreen( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, todayReviews: Int, todayCorrect: Int, streak: Int, last7: List&lt;Pair&lt;String, Int&gt;&gt;, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:StatsScreen.kt$@Composable private fun DataCard(modifier: Modifier, label: String, value: String, hint: String, tone: WaTone)</ID>
+    <ID>FunctionNaming:StatsScreen.kt$@Composable private fun ForecastChart(values: List&lt;Float&gt;, modifier: Modifier, line: Color, grid: Color, fill: Color, dot: Color)</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable fun TheaterScreen( repo: Repo, voice: Voice, speakEnabled: Boolean, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun ActorShadow()</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun BeatPanel( ep: Episode, beat: Beat, step: Int, total: Int, phase: Phase, stars: Int, progress: Float, showInteract: Boolean, onSeek: (Int) -&gt; Unit, onReplay: () -&gt; Unit, onInteractDone: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun CtrlButton( label: String, fill: Color, ink: Color, modifier: Modifier = Modifier, big: Boolean = false, enabled: Boolean = true, onClick: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun EpisodeCard(ep: Episode, seen: Boolean, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun FxLayer(fx: StageFx, t: Float)</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun HubToggle(label: String, on: Boolean, tint: Color, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun InteractPanel(ep: Episode, beat: Beat, onDone: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun PlayButton(label: String, color: Color, ink: Color, big: Boolean = false, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun SpeedChip(label: String, on: Boolean, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun SpeedLines(power: Float, t: Float)</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun StageView( ep: Episode, beat: Beat, kind: BeatKind, t: Float, speaking: Boolean, animating: Boolean, modifier: Modifier, )</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun TheaterHub( done: List&lt;String&gt;, auto: Boolean, speak: Boolean, onAuto: (Boolean) -&gt; Unit, onSpeak: (Boolean) -&gt; Unit, onBack: () -&gt; Unit, onPlay: (Episode) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun TheaterPlayer( ep: Episode, auto: Boolean, speak: Boolean, speed: Int, voice: Voice, onSpeakToggle: (Boolean) -&gt; Unit, onAutoToggle: (Boolean) -&gt; Unit, onSpeed: (Int) -&gt; Unit, onFinished: () -&gt; Unit, onNext: () -&gt; Unit, onExit: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:TheaterScreen.kt$@Composable private fun TypedText(text: String, progress: Float, size: Int, color: Color)</ID>
+    <ID>FunctionNaming:Theme.kt$@Composable fun KanaTheme(dark: Boolean = false, content: @Composable () -&gt; Unit)</ID>
+    <ID>FunctionNaming:VocabUi.kt$@Composable fun VocabBigCard( word: VocabWord, target: String?, onSpeak: () -&gt; Unit, modifier: Modifier = Modifier, fill: Color = Wa.c.containerAlt, )</ID>
+    <ID>FunctionNaming:VocabUi.kt$@Composable fun VocabStrip( word: VocabWord, target: String?, onSpeak: () -&gt; Unit, modifier: Modifier = Modifier, label: String? = null, enabled: Boolean = true, )</ID>
+    <ID>FunctionNaming:WordScreen.kt$@Composable fun WordScreen( words: List&lt;N5Word&gt;, states: Map&lt;String, CardState&gt;, speaker: Speaker, onStartSession: () -&gt; Unit, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:WordScreen.kt$@Composable private fun CategoryChip(label: String, active: Boolean, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:WordScreen.kt$@Composable private fun WordRow( word: N5Word, learned: Boolean, onListen: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:WordSession.kt$@Composable fun WordSessionScreen( words: List&lt;N5Word&gt;, repo: Repo, speaker: Speaker, speakEnabled: Boolean, onExit: () -&gt; Unit, onDone: (SessionResult) -&gt; Unit, )</ID>
+    <ID>FunctionNaming:WordSession.kt$@Composable private fun FeedbackMessage( answered: Boolean, stars: Int, message: String, isLast: Boolean, onNext: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:WordSession.kt$@Composable private fun WordSessionComplete( correct: Int, total: Int, stars: Int, onExit: () -&gt; Unit, onFinish: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:WriteScreen.kt$@Composable fun WriteScreen( units: List&lt;KanaUnit&gt;, initialUnit: KanaUnit?, speaker: Speaker, speakEnabled: Boolean = true, onBack: () -&gt; Unit, )</ID>
+    <ID>FunctionNaming:WriteScreen.kt$@Composable private fun ScriptPill(label: String, active: Boolean, modifier: Modifier, onClick: () -&gt; Unit)</ID>
+    <ID>FunctionNaming:WriteScreen.kt$@Composable private fun androidx.compose.foundation.layout.RowScope.WriteMetric(label: String, value: Float)</ID>
+    <ID>FunctionNaming:Writing.kt$@Composable fun KanaPad( unit: KanaUnit, state: WritingState, modifier: Modifier = Modifier, reveal: Float = 1f, highlightNext: Boolean = true, showBadges: Boolean = true, highlightStrokes: Set&lt;Int&gt; = emptySet(), )</ID>
+    <ID>FunctionNaming:Writing.kt$@Composable fun KanaPadFrame(modifier: Modifier = Modifier, content: @Composable () -&gt; Unit)</ID>
+    <ID>LargeClass:Anime.kt$Theater</ID>
+    <ID>LargeClass:Anime2.kt$Anime2</ID>
+    <ID>LoopWithTooManyJumpStatements:ChannelMastery.kt$ChannelMastery$for</ID>
+    <ID>LoopWithTooManyJumpStatements:Confusables.kt$Confusables$for</ID>
+    <ID>LoopWithTooManyJumpStatements:E2eFlowTest.kt$E2eFlowTest$while</ID>
+    <ID>LoopWithTooManyJumpStatements:GamesE2eTest.kt$GamesE2eTest$for</ID>
+    <ID>LoopWithTooManyJumpStatements:GamesE2eTest.kt$GamesE2eTest$while</ID>
+    <ID>LoopWithTooManyJumpStatements:Romaji.kt$Romaji$while</ID>
+    <ID>LoopWithTooManyJumpStatements:SessionBuilder.kt$SessionBuilder$for</ID>
+    <ID>LoopWithTooManyJumpStatements:SessionBuilder.kt$SessionBuilder$while</ID>
+    <ID>LoopWithTooManyJumpStatements:SessionPlanner.kt$SessionPlanner$while</ID>
+    <ID>LoopWithTooManyJumpStatements:WrongDrill.kt$WrongDrill$for</ID>
+    <ID>MatchingDeclarationName:FrameAnim.kt$Frames</ID>
+    <ID>MatchingDeclarationName:KanaMnemonic.kt$KanaOrigin</ID>
+    <ID>MatchingDeclarationName:L10n.kt$AppLanguage</ID>
+    <ID>MatchingDeclarationName:SessionScreen.kt$SessionResult</ID>
+    <ID>MatchingDeclarationName:ShinChan.kt$Shin</ID>
+    <ID>MatchingDeclarationName:Writing.kt$WritingState</ID>
+    <ID>NestedBlockDepth:GamesE2eTest.kt$GamesE2eTest$@Test fun memory_solver_clears_all_pairs_and_records_best()</ID>
+    <ID>NestedBlockDepth:SessionBuilder.kt$SessionBuilder$fun build( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, now: Long, newLimit: Int, reviewLimit: Int, size: Int = 20, ): List&lt;Card&gt;</ID>
+    <ID>NestedBlockDepth:SessionPlanner.kt$SessionPlanner$fun plan( units: List&lt;KanaUnit&gt;, states: Map&lt;String, CardState&gt;, now: Long, newLimit: Int, reviewLimit: Int, size: Int = 20, recentAccuracy: Double = 0.85, ): Plan</ID>
+    <ID>NewLineAtEndOfFile:AppRoot.kt$com.kana.app.ui.AppRoot.kt</ID>
+    <ID>NewLineAtEndOfFile:Art.kt$com.kana.app.ui.Art.kt</ID>
+    <ID>NewLineAtEndOfFile:ArtAssetsTest.kt$com.kana.app.ArtAssetsTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Backup.kt$com.kana.app.core.Backup.kt</ID>
+    <ID>NewLineAtEndOfFile:BackupIo.kt$com.kana.app.data.BackupIo.kt</ID>
+    <ID>NewLineAtEndOfFile:BackupUi.kt$com.kana.app.ui.BackupUi.kt</ID>
+    <ID>NewLineAtEndOfFile:BackupUiTest.kt$com.kana.app.BackupUiTest.kt</ID>
+    <ID>NewLineAtEndOfFile:CastSheetTest.kt$com.kana.app.CastSheetTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ChartScreen.kt$com.kana.app.ui.ChartScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:CommercialShotTest.kt$com.kana.app.CommercialShotTest.kt</ID>
+    <ID>NewLineAtEndOfFile:CommercialTest.kt$com.kana.app.CommercialTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Confusables.kt$com.kana.app.core.Confusables.kt</ID>
+    <ID>NewLineAtEndOfFile:ConfusablesTest.kt$com.kana.app.ConfusablesTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ContentEnTest.kt$com.kana.app.ContentEnTest.kt</ID>
+    <ID>NewLineAtEndOfFile:ContrastTest.kt$com.kana.app.ContrastTest.kt</ID>
+    <ID>NewLineAtEndOfFile:GalleryShotTest.kt$com.kana.app.GalleryShotTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Games.kt$com.kana.app.core.Games.kt</ID>
+    <ID>NewLineAtEndOfFile:GamesE2eTest.kt$com.kana.app.GamesE2eTest.kt</ID>
+    <ID>NewLineAtEndOfFile:GamesShotTest.kt$com.kana.app.GamesShotTest.kt</ID>
+    <ID>NewLineAtEndOfFile:GamesTest.kt$com.kana.app.GamesTest.kt</ID>
+    <ID>NewLineAtEndOfFile:KanaMnemonic.kt$com.kana.app.ui.KanaMnemonic.kt</ID>
+    <ID>NewLineAtEndOfFile:KanaMnemonicTest.kt$com.kana.app.KanaMnemonicTest.kt</ID>
+    <ID>NewLineAtEndOfFile:Kawaii.kt$com.kana.app.ui.Kawaii.kt</ID>
+    <ID>NewLineAtEndOfFile:ParentGate.kt$com.kana.app.ui.ParentGate.kt</ID>
+    <ID>NewLineAtEndOfFile:ParentReportScreen.kt$com.kana.app.ui.ParentReportScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:Romaji.kt$com.kana.app.core.Romaji.kt</ID>
+    <ID>NewLineAtEndOfFile:SessionKawaiiE2eTest.kt$com.kana.app.SessionKawaiiE2eTest.kt</ID>
+    <ID>NewLineAtEndOfFile:SessionScreen.kt$com.kana.app.ui.SessionScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:SettingsScreen.kt$com.kana.app.ui.SettingsScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:Sfx.kt$com.kana.app.data.Sfx.kt</ID>
+    <ID>NewLineAtEndOfFile:TheaterScreen.kt$com.kana.app.ui.TheaterScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:Theme.kt$com.kana.app.ui.Theme.kt</ID>
+    <ID>NewLineAtEndOfFile:V320FeaturesUiTest.kt$com.kana.app.V320FeaturesUiTest.kt</ID>
+    <ID>NewLineAtEndOfFile:V320ShotTest.kt$com.kana.app.V320ShotTest.kt</ID>
+    <ID>NewLineAtEndOfFile:V330AccessibilityTest.kt$com.kana.app.V330AccessibilityTest.kt</ID>
+    <ID>NewLineAtEndOfFile:V330I18nUiTest.kt$com.kana.app.V330I18nUiTest.kt</ID>
+    <ID>NewLineAtEndOfFile:WriteScreen.kt$com.kana.app.ui.WriteScreen.kt</ID>
+    <ID>NewLineAtEndOfFile:WriteScreenE2eTest.kt$com.kana.app.WriteScreenE2eTest.kt</ID>
+    <ID>NewLineAtEndOfFile:WritingStateTest.kt$com.kana.app.WritingStateTest.kt</ID>
+    <ID>ReturnCount:Anime.kt$Theater$fun chainOk(ep: TheaterEpisode): Boolean</ID>
+    <ID>ReturnCount:Backup.kt$Backup$private fun settingError(key: String, value: String): Detail?</ID>
+    <ID>ReturnCount:E2eFlowTest.kt$E2eFlowTest$private fun currentWriteChar(): String?</ID>
+    <ID>ReturnCount:ForceDarkGuard.kt$ForceDarkGuard$private fun findComposeView(v: View): View?</ID>
+    <ID>ReturnCount:KanaMnemonic.kt$fun originOf(ch: String, romaji: String = "", english: Boolean = false): KanaOrigin?</ID>
+    <ID>ReturnCount:KanaMnemonic.kt$private fun baseOrigin(ch: Char, english: Boolean = false): KanaOrigin?</ID>
+    <ID>ReturnCount:Sfx.kt$Sfx$fun play(name: String)</ID>
+    <ID>ReturnCount:Speaker.kt$Speaker$private fun ensureLoaded(key: String)</ID>
+    <ID>ReturnCount:StrokeEvaluator.kt$StrokeEvaluator$fun evaluate(user: List&lt;List&lt;Pt&gt;&gt;, guide: List&lt;List&lt;Pt&gt;&gt;, canvas: Float = 255f): Result</ID>
+    <ID>ReturnCount:StrokeEvaluator.kt$StrokeEvaluator$fun resample(path: List&lt;Pt&gt;, n: Int): List&lt;Pt&gt;</ID>
+    <ID>ReturnCount:Vocab.kt$Vocab$fun forUnit(unit: KanaUnit): VocabHit</ID>
+    <ID>SpreadOperator:L10n.kt$(id, *args)</ID>
+    <ID>SpreadOperator:L10n.kt$(id, *args.toTypedArray())</ID>
+    <ID>SwallowedException:Backup.kt$Backup$e: Exception</ID>
+    <ID>SwallowedException:BackupIo.kt$BackupIo$e: Exception</ID>
+    <ID>ThrowsCount:Backup.kt$Backup$fun decode(raw: String): Snapshot</ID>
+    <ID>TooGenericExceptionCaught:Backup.kt$Backup$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:BackupIo.kt$BackupIo$e: Exception</ID>
+    <ID>TooGenericExceptionCaught:ForceDarkGuard.kt$ForceDarkGuard$t: Throwable</ID>
+    <ID>TooGenericExceptionCaught:Speaker.kt$Speaker$e: Exception</ID>
+    <ID>TooManyFunctions:Fsrs.kt$Fsrs</ID>
+    <ID>TooManyFunctions:KanaDb.kt$Repo</ID>
+    <ID>TooManyFunctions:KawaiiArt.kt$com.kana.app.ui.KawaiiArt.kt</ID>
+    <ID>TooManyFunctions:L10n.kt$com.kana.app.ui.L10n.kt</ID>
+    <ID>TooManyFunctions:Speaker.kt$Speaker</ID>
+    <ID>TooManyFunctions:StrokeEvaluator.kt$StrokeEvaluator</ID>
+    <ID>TooManyFunctions:TheaterScreen.kt$com.kana.app.ui.TheaterScreen.kt</ID>
+    <ID>UnusedParameter:ContrastTest.kt$ContrastTest$p: KawaiiPalette</ID>
+    <ID>UnusedParameter:GamesScreen.kt$units: List&lt;KanaUnit&gt;</ID>
+    <ID>UnusedParameter:SessionScreen.kt$unit: KanaUnit</ID>
+    <ID>UnusedParameter:ShinChan.kt$contentScale: ContentScale = ContentScale.Fit</ID>
+    <ID>UnusedParameter:TheaterDirector.kt$Director$shot: Shot</ID>
+    <ID>UnusedPrivateMember:GamesE2eTest.kt$GamesE2eTest$private fun existsTag(tag: String): Boolean</ID>
+    <ID>UnusedPrivateMember:GamesShotTest.kt$GamesShotTest$private fun nodeText(tag: String): String</ID>
+    <ID>UnusedPrivateProperty:KawaiiArt.kt$private val FoxFurDark = Color(0xFFD9822B)</ID>
+    <ID>VariableNaming:SettingsScreen.kt$val cd_settings_autoplay_title = stringResource(R.string.settings_autoplay_title)</ID>
+    <ID>VariableNaming:SettingsScreen.kt$val cd_settings_bgm_title = stringResource(R.string.settings_bgm_title)</ID>
+    <ID>VariableNaming:SettingsScreen.kt$val cd_settings_reduce_motion_title = stringResource(R.string.settings_reduce_motion_title)</ID>
+    <ID>VariableNaming:SettingsScreen.kt$val cd_settings_sfx_title = stringResource(R.string.settings_sfx_title)</ID>
+    <ID>VariableNaming:SettingsScreen.kt$val cd_settings_speak_title = stringResource(R.string.settings_speak_title)</ID>
+  </CurrentIssues>
+</SmellBaseline>

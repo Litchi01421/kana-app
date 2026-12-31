@@ -1,0 +1,12 @@
+v3.5.0 (versionCode 17)
+
+Added
+· Per-stroke writing feedback: highlights the wrong stroke on the canvas, marks where it starts, and tells you which stroke is too long, too short, poorly started, or off in shape.
+· New listening exercise "listen and pick the kana": kana you already recognise are scheduled as listening questions — audio only, no glyph shown, pick 1 of 4.
+· Targeted wrong-answer drill: the parent report adds "Wrong-answer review", a drill built from yesterday's misses and stubborn items missed again and again.
+· Three-channel mastery and weak spots in the parent report: accuracy and mastered counts for recognition, listening and writing, the weakest channel for each row, the 5 weakest kana, and one-tap weak-spot practice.
+
+Notes
+· Wrong-answer review and weak-spot practice do not affect FSRS scheduling or today's accuracy.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP.

@@ -1,0 +1,10 @@
+v3.6.0 (versionCode 18)
+
+Added
+· Diagnostics export: the settings page can generate and export a plain-text report with the app version and version code, device model, OS version, locale, learning-data counts, and the latest crash excerpt. Fully offline; no account or device identifiers are included.
+· Local crash log: if the app exits unexpectedly, the most recent crash stack is saved on device and included in the diagnostics report.
+
+Reliability
+· Stronger automated tests, static checks (detekt), and a test-coverage gate; a baseline for startup performance is reserved.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP.

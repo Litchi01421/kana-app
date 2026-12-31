@@ -1,0 +1,8 @@
+v4.8.0 (versionCode 30)
+
+Improvements
+· Refined the cold-start baseline profile: added startup-chain key classes and data-layer hot rules to improve first-screen warmup and class loading.
+· Added pure JVM performance-budget guards: baseline-profile completeness, asset-size caps, and zero debug printing in main sources, to prevent later regressions.
+· On-device cold-start and frame-rate measurements are archived; a 130% font-scale multi-form walkthrough confirms no overflow.
+
+Privacy: 100% offline — no network permission, no account, no ads, no in-app purchases; progress and custom words stay on this device only.

@@ -1,0 +1,82 @@
+{
+  "app": "kana-app",
+  "schema": 2,
+  "appVersion": "4.4.0-web",
+  "exportedAt": 1790700000000,
+  "checksum": "sha256:2ad41f9554caf6bf80d43bfc19512cd9a3f365ad96bf2fb1250804ca37a934ad",
+  "data": {
+    "cards": [
+      {
+        "cardId": "h3046:RECOG",
+        "d": 3.5,
+        "s": 4.0,
+        "dueAt": 1790450000000,
+        "reps": 2,
+        "lapses": 0,
+        "lastRating": 3,
+        "lastReviewedAt": 1790410000000
+      },
+      {
+        "cardId": "s:s21:RECOG",
+        "d": 2.25,
+        "s": 0.5,
+        "dueAt": 1790430000000,
+        "reps": 1,
+        "lapses": 1,
+        "lastRating": 1,
+        "lastReviewedAt": 1790435000000
+      },
+      {
+        "cardId": "w:w80:RECOG",
+        "d": 6.0,
+        "s": 1.5,
+        "dueAt": 1790600000000,
+        "reps": 1,
+        "lapses": 0,
+        "lastRating": 4,
+        "lastReviewedAt": 1790420000000
+      }
+    ],
+    "reviews": [
+      {
+        "ts": 1790435000000,
+        "day": "2026-09-27",
+        "cardId": "s:s21:RECOG",
+        "skill": "RECOG",
+        "correct": false,
+        "rating": 1
+      },
+      {
+        "ts": 1790440000000,
+        "day": "2026-09-27",
+        "cardId": "w:w80:RECOG",
+        "skill": "RECOG",
+        "correct": true,
+        "rating": 4
+      }
+    ],
+    "settings": [
+      [
+        "language",
+        "en"
+      ],
+      [
+        "new_limit",
+        "4"
+      ],
+      [
+        "reduce_motion",
+        "1"
+      ],
+      [
+        "review_limit",
+        "20"
+      ],
+      [
+        "speak",
+        "false"
+      ]
+    ],
+    "packs": []
+  }
+}

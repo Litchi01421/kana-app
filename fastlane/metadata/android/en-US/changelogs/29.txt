@@ -1,0 +1,7 @@
+v4.7.0 (versionCode 29)
+
+Improved
+· Added learning-science golden contract regression tests: 12 target-retention cases, 26 retention predictions (including an empty state), a 14-day forgetting curve and an empty-sample curve, 9 interval factors, 63 adaptive new-card limits, 8 time estimates, 36 star ratings, 9 rank-progress cases, and a full three-channel mastery report, all checked against the app build itself.
+· Added accessibility content descriptions to the parent report's channel mastery map and weakest-card list so card character, skill and accuracy are announced together by screen readers.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP. Progress and imported packs stay on this device only.

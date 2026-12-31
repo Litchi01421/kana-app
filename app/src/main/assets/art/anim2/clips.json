@@ -1,0 +1,152 @@
+[
+ {
+  "name": "wave",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "cheer",
+  "frames": 6,
+  "fps": 11,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "talk",
+  "frames": 6,
+  "fps": 7,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "idle",
+  "frames": 6,
+  "fps": 5,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "surprise",
+  "frames": 4,
+  "fps": 6,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "run",
+  "frames": 6,
+  "fps": 12,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "shiro_run",
+  "frames": 6,
+  "fps": 11,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "kazama_wave",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "nene_wave",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "masao_wave",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "bochan_wave",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "himawari_wave",
+  "frames": 6,
+  "fps": 8,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "misae_wave",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "hiroshi_wave",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ },
+ {
+  "name": "yoshinaga_wave",
+  "frames": 6,
+  "fps": 10,
+  "loop": true,
+  "size": [
+   480,
+   520
+  ]
+ }
+]

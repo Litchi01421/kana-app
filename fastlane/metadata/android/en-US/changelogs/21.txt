@@ -1,0 +1,11 @@
+v3.9.0 (versionCode 21)
+
+Added
+· Multilingual UI: full Traditional Chinese (Taiwan usage) and Japanese localization, with five options — follow system / Simplified Chinese / English / Traditional Chinese / Japanese — persisted and included in backup export.
+· English episode lines: theater words, phrases, and beat explanations are translated in the English UI; episode lines fall back to Chinese under Traditional Chinese and Japanese.
+· Accessibility walkthrough: phone / tablet / landscape / 200% font and screen-reader semantics cover the new N5 words, dictation, sentence, and kanji screens; touch targets and icon descriptions are gated by tests.
+
+Reliability
+· Four-language key-set, placeholder, forbidden-term, and backup language-whitelist unit tests; new device tests for language switching, English theater, and TalkBack semantics.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP.

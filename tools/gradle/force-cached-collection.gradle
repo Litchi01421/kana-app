@@ -1,0 +1,7 @@
+// 离线工具链：androidTest classpath 依赖 androidx.collection:collection-jvm:1.4.0，
+// 本地缓存只有 1.4.4（collection 的 jvm 变体），仅在 androidTest 配置上强制到已缓存版本。
+allprojects {
+    configurations.matching { it.name.toLowerCase().contains("androidtest") }.configureEach {
+        resolutionStrategy.force("androidx.collection:collection-jvm:1.4.4")
+    }
+}

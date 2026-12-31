@@ -1,0 +1,7 @@
+v4.5.0 (versionCode 27)
+
+Improved
+· Fixed the wording of the Japanese backup error messages so all four locales read naturally.
+· Added regression checks covering the 46 episodes x 8 beats of the theater: scripts, character clips, scene backgrounds and TTS audio are all verified offline.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP. Progress and imported packs stay on this device only.

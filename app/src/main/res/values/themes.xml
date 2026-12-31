@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      固定浅色「和かわ」主题（不继承 DayNight，不设 values-night）：
+      - statusBar/navigationBar/windowBackground 写死 #FFFBF4，系统切深色模式窗口底色不变；
+      - android:forceDarkAllowed="false" 关闭系统「强制深色」：
+          反编译 MIUI 12 framework（Redmi Note 8 Pro / 小米 12.5 / Android 11）android.view.ViewRootImpl#updateForceDarkMode 可见：
+            当系统处于深色模式（night）时：
+              useAutoDark = isLightTheme && Theme.forceDarkAllowed(缺省取 debug.hwui.force_dark)
+              ThreadedRenderer.setForceDark(useAutoDark)   // 原生 hwui 级开关，作用于整窗所有绘制
+          本 App 是固定浅色儿童主题，绝不能走 auto dark：forceDarkAllowed 必须写 false，
+          否则 ThreadedRenderer.forceDark 被打开，Compose 重绘的动态文字会在 hwui 里被做 LAB 亮度反转
+          （#3B2A22 → #F8E0D5 淡粉白，真机实测的「答题后新文字变淡」缺陷）。此前版本误写 true 反而打开了开关。
+      - 运行时再用 ForceDarkGuard（onCreate/onResume/onWindowFocusChanged + OnPreDrawListener）对整棵视图树
+        （含 Compose 惰性创建的 AndroidComposeView）调用 View.setForceDarkAllowed(false)，
+        兼容 AOSP 与其他厂商 Android 10+ 的 Force Dark（逐 View 关闭）。
+      - 注意：MIUI 12 深色模式还有一层系统级「对比度蒙层」（MiuiPaperContrastOverlay，由 system 设置
+        dark_mode_contrast_enable 控制，默认开）会把整屏压暗约 25%。它属于系统显示设置，App 无法关闭；
+        与本主题的 Force Dark 防护无关（真机验收时在开发者机上关闭了该开关）。
+    -->
+    <style name="Theme.Kana" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FFFBF4</item>
+        <item name="android:navigationBarColor">#FFFBF4</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:windowBackground">#FFFBF4</item>
+        <item name="android:forceDarkAllowed" tools:targetApi="29">false</item>
+    </style>
+</resources>

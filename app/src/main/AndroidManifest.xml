@@ -1,0 +1,34 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 隐私边界：关闭系统备份（allowBackup=false），学习数据只落在本机 kana.db，
+         既不进 Google 云备份也不参与系统自动备份；换机请走应用内「导出 / 导入学习进度」。 -->
+    <application
+        android:name=".KanaApp"
+        android:allowBackup="false"
+        android:fullBackupContent="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Kana">
+
+        <!-- 说明：Theme.Kana 为固定浅色主题，android:forceDarkAllowed=false 关闭系统强制深色
+             （MIUI ViewRootImpl#updateForceDarkMode 的 ThreadedRenderer 级开关），详见 themes.xml 注释。 -->
+
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="true"
+            android:screenOrientation="portrait"
+            tools:ignore="LockedOrientationActivity,DiscouragedApi"
+            android:theme="@style/Theme.Kana">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

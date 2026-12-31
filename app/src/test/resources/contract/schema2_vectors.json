@@ -1,0 +1,357 @@
+{
+ "schema": 2,
+ "note": "v4.4.0 SCHEMA 2 契约向量：canonical 在 settings 后追加 pack / packentry 行；schema1 向量见 v4.3 canonical_vectors.json",
+ "vectors": [
+  {
+   "name": "v2-app-one-pack",
+   "schema": 2,
+   "exportedAt": 1790600000000,
+   "appVersion": "4.4.0",
+   "cards": [
+    {
+     "cardId": "h3042:RECOG",
+     "d": 3.0,
+     "s": 12.0,
+     "dueAt": 1790000000000,
+     "reps": 4,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1789900000000
+    },
+    {
+     "cardId": "k:k25:RECOG",
+     "d": 3.25,
+     "s": 2.0,
+     "dueAt": 1790650000000,
+     "reps": 1,
+     "lapses": 0,
+     "lastRating": 2,
+     "lastReviewedAt": 1790510000000
+    },
+    {
+     "cardId": "s:s25:RECOG",
+     "d": 4.0,
+     "s": 3.5,
+     "dueAt": 1790800000000,
+     "reps": 2,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1790550000000
+    },
+    {
+     "cardId": "w:w01:RECOG",
+     "d": 5.25,
+     "s": 20.0,
+     "dueAt": 1790200000000,
+     "reps": 6,
+     "lapses": 0,
+     "lastRating": 4,
+     "lastReviewedAt": 1790150000000
+    },
+    {
+     "cardId": "w:w80:RECOG",
+     "d": 2.5,
+     "s": 1.5,
+     "dueAt": 1790700000000,
+     "reps": 1,
+     "lapses": 1,
+     "lastRating": 1,
+     "lastReviewedAt": 1790500000000
+    }
+   ],
+   "reviews": [
+    {
+     "ts": 1789900000000,
+     "day": "2026-09-20",
+     "cardId": "h3042:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 3
+    },
+    {
+     "ts": 1790500000000,
+     "day": "2026-09-28",
+     "cardId": "w:w80:RECOG",
+     "skill": "RECOG",
+     "correct": false,
+     "rating": 1
+    },
+    {
+     "ts": 1790550000000,
+     "day": "2026-09-28",
+     "cardId": "s:s25:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 3
+    }
+   ],
+   "settings": {
+    "bgm": "1",
+    "language": "zh",
+    "new_limit": "6",
+    "reduce_motion": "0",
+    "sfx": "1",
+    "speak": "true",
+    "theater_done": "e01,e03",
+    "theater_speed": "1",
+    "voice": "standard"
+   },
+   "packs": [
+    {
+     "packId": "community-n5-addon",
+     "name": "社区补充包",
+     "version": "1.0.0",
+     "license": "CC BY-SA 4.0",
+     "entries": [
+      {
+       "id": "s-addon-01",
+       "type": "sentence",
+       "write": "猫がいます",
+       "kana": "ねこがいます",
+       "romaji": "neko ga imasu",
+       "cn": "有猫",
+       "en": "There is a cat"
+      },
+      {
+       "id": "w-addon-01",
+       "type": "word",
+       "write": "猫",
+       "kana": "ねこ",
+       "romaji": "neko",
+       "cn": "猫",
+       "en": "cat"
+      },
+      {
+       "id": "w-addon-02",
+       "type": "word",
+       "write": "犬",
+       "kana": "いぬ",
+       "romaji": "inu",
+       "cn": "狗",
+       "en": "dog"
+      }
+     ]
+    }
+   ],
+   "canonical": "schema=2\napp=kana-app\ncard|h3042:RECOG|3.0|12.0|1790000000000|4|0|3|1789900000000\ncard|k:k25:RECOG|3.25|2.0|1790650000000|1|0|2|1790510000000\ncard|s:s25:RECOG|4.0|3.5|1790800000000|2|0|3|1790550000000\ncard|w:w01:RECOG|5.25|20.0|1790200000000|6|0|4|1790150000000\ncard|w:w80:RECOG|2.5|1.5|1790700000000|1|1|1|1790500000000\nreview|1789900000000|2026-09-20|h3042:RECOG|RECOG|1|3\nreview|1790500000000|2026-09-28|w:w80:RECOG|RECOG|0|1\nreview|1790550000000|2026-09-28|s:s25:RECOG|RECOG|1|3\nset|bgm=1\nset|language=zh\nset|new_limit=6\nset|reduce_motion=0\nset|sfx=1\nset|speak=true\nset|theater_done=e01,e03\nset|theater_speed=1\nset|voice=standard\npack|community-n5-addon|社区补充包|1.0.0|CC BY-SA 4.0\npackentry|community-n5-addon|s-addon-01|sentence|猫がいます|ねこがいます|neko ga imasu|有猫|There is a cat\npackentry|community-n5-addon|w-addon-01|word|猫|ねこ|neko|猫|cat\npackentry|community-n5-addon|w-addon-02|word|犬|いぬ|inu|狗|dog\n",
+   "checksum": "sha256:ea03ce56c30adcce26387ca4b9076ef9b4570d15741dfd92e4fc6cfc38df5259"
+  },
+  {
+   "name": "v2-web-empty-packs",
+   "schema": 2,
+   "exportedAt": 1790700000000,
+   "appVersion": "4.4.0-web",
+   "cards": [
+    {
+     "cardId": "h3046:RECOG",
+     "d": 3.5,
+     "s": 4.0,
+     "dueAt": 1790450000000,
+     "reps": 2,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1790410000000
+    },
+    {
+     "cardId": "s:s21:RECOG",
+     "d": 2.25,
+     "s": 0.5,
+     "dueAt": 1790430000000,
+     "reps": 1,
+     "lapses": 1,
+     "lastRating": 1,
+     "lastReviewedAt": 1790435000000
+    },
+    {
+     "cardId": "w:w80:RECOG",
+     "d": 6.0,
+     "s": 1.5,
+     "dueAt": 1790600000000,
+     "reps": 1,
+     "lapses": 0,
+     "lastRating": 4,
+     "lastReviewedAt": 1790420000000
+    }
+   ],
+   "reviews": [
+    {
+     "ts": 1790435000000,
+     "day": "2026-09-27",
+     "cardId": "s:s21:RECOG",
+     "skill": "RECOG",
+     "correct": false,
+     "rating": 1
+    },
+    {
+     "ts": 1790440000000,
+     "day": "2026-09-27",
+     "cardId": "w:w80:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 4
+    }
+   ],
+   "settings": {
+    "language": "en",
+    "new_limit": "4",
+    "reduce_motion": "1",
+    "review_limit": "20",
+    "speak": "false"
+   },
+   "packs": [],
+   "canonical": "schema=2\napp=kana-app\ncard|h3046:RECOG|3.5|4.0|1790450000000|2|0|3|1790410000000\ncard|s:s21:RECOG|2.25|0.5|1790430000000|1|1|1|1790435000000\ncard|w:w80:RECOG|6.0|1.5|1790600000000|1|0|4|1790420000000\nreview|1790435000000|2026-09-27|s:s21:RECOG|RECOG|0|1\nreview|1790440000000|2026-09-27|w:w80:RECOG|RECOG|1|4\nset|language=en\nset|new_limit=4\nset|reduce_motion=1\nset|review_limit=20\nset|speak=false\n",
+   "checksum": "sha256:2ad41f9554caf6bf80d43bfc19512cd9a3f365ad96bf2fb1250804ca37a934ad"
+  },
+  {
+   "name": "v2-two-packs",
+   "schema": 2,
+   "exportedAt": 1790600000000,
+   "appVersion": "4.4.0",
+   "cards": [
+    {
+     "cardId": "h3042:RECOG",
+     "d": 3.0,
+     "s": 12.0,
+     "dueAt": 1790000000000,
+     "reps": 4,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1789900000000
+    },
+    {
+     "cardId": "k:k25:RECOG",
+     "d": 3.25,
+     "s": 2.0,
+     "dueAt": 1790650000000,
+     "reps": 1,
+     "lapses": 0,
+     "lastRating": 2,
+     "lastReviewedAt": 1790510000000
+    },
+    {
+     "cardId": "s:s25:RECOG",
+     "d": 4.0,
+     "s": 3.5,
+     "dueAt": 1790800000000,
+     "reps": 2,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1790550000000
+    },
+    {
+     "cardId": "w:w01:RECOG",
+     "d": 5.25,
+     "s": 20.0,
+     "dueAt": 1790200000000,
+     "reps": 6,
+     "lapses": 0,
+     "lastRating": 4,
+     "lastReviewedAt": 1790150000000
+    },
+    {
+     "cardId": "w:w80:RECOG",
+     "d": 2.5,
+     "s": 1.5,
+     "dueAt": 1790700000000,
+     "reps": 1,
+     "lapses": 1,
+     "lastRating": 1,
+     "lastReviewedAt": 1790500000000
+    }
+   ],
+   "reviews": [
+    {
+     "ts": 1789900000000,
+     "day": "2026-09-20",
+     "cardId": "h3042:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 3
+    },
+    {
+     "ts": 1790500000000,
+     "day": "2026-09-28",
+     "cardId": "w:w80:RECOG",
+     "skill": "RECOG",
+     "correct": false,
+     "rating": 1
+    },
+    {
+     "ts": 1790550000000,
+     "day": "2026-09-28",
+     "cardId": "s:s25:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 3
+    }
+   ],
+   "settings": {
+    "bgm": "1",
+    "language": "zh",
+    "new_limit": "6",
+    "reduce_motion": "0",
+    "sfx": "1",
+    "speak": "true",
+    "theater_done": "e01,e03",
+    "theater_speed": "1",
+    "voice": "standard"
+   },
+   "packs": [
+    {
+     "packId": "alpha-pack",
+     "name": "Alpha",
+     "version": "0.1",
+     "license": "CC0",
+     "entries": [
+      {
+       "id": "k-addon-01",
+       "type": "kanji",
+       "write": "空",
+       "kana": "そら",
+       "romaji": "sora",
+       "cn": "天空",
+       "en": "sky"
+      }
+     ]
+    },
+    {
+     "packId": "community-n5-addon",
+     "name": "社区补充包",
+     "version": "1.0.0",
+     "license": "CC BY-SA 4.0",
+     "entries": [
+      {
+       "id": "s-addon-01",
+       "type": "sentence",
+       "write": "猫がいます",
+       "kana": "ねこがいます",
+       "romaji": "neko ga imasu",
+       "cn": "有猫",
+       "en": "There is a cat"
+      },
+      {
+       "id": "w-addon-01",
+       "type": "word",
+       "write": "猫",
+       "kana": "ねこ",
+       "romaji": "neko",
+       "cn": "猫",
+       "en": "cat"
+      },
+      {
+       "id": "w-addon-02",
+       "type": "word",
+       "write": "犬",
+       "kana": "いぬ",
+       "romaji": "inu",
+       "cn": "狗",
+       "en": "dog"
+      }
+     ]
+    }
+   ],
+   "canonical": "schema=2\napp=kana-app\ncard|h3042:RECOG|3.0|12.0|1790000000000|4|0|3|1789900000000\ncard|k:k25:RECOG|3.25|2.0|1790650000000|1|0|2|1790510000000\ncard|s:s25:RECOG|4.0|3.5|1790800000000|2|0|3|1790550000000\ncard|w:w01:RECOG|5.25|20.0|1790200000000|6|0|4|1790150000000\ncard|w:w80:RECOG|2.5|1.5|1790700000000|1|1|1|1790500000000\nreview|1789900000000|2026-09-20|h3042:RECOG|RECOG|1|3\nreview|1790500000000|2026-09-28|w:w80:RECOG|RECOG|0|1\nreview|1790550000000|2026-09-28|s:s25:RECOG|RECOG|1|3\nset|bgm=1\nset|language=zh\nset|new_limit=6\nset|reduce_motion=0\nset|sfx=1\nset|speak=true\nset|theater_done=e01,e03\nset|theater_speed=1\nset|voice=standard\npack|alpha-pack|Alpha|0.1|CC0\npackentry|alpha-pack|k-addon-01|kanji|空|そら|sora|天空|sky\npack|community-n5-addon|社区补充包|1.0.0|CC BY-SA 4.0\npackentry|community-n5-addon|s-addon-01|sentence|猫がいます|ねこがいます|neko ga imasu|有猫|There is a cat\npackentry|community-n5-addon|w-addon-01|word|猫|ねこ|neko|猫|cat\npackentry|community-n5-addon|w-addon-02|word|犬|いぬ|inu|狗|dog\n",
+   "checksum": "sha256:865c51010603dbca8d4f3c68d91be68d00704fe7415660c16804e6d2bfdf3694"
+  }
+ ]
+}

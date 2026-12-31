@@ -1,0 +1,7 @@
+v4.6.0 (versionCode 28)
+
+Improved
+· Added golden contract regression tests for FSRS / session planner / content packs: 20 first reviews, 28 reviews, 9 retrievability, 8 retention factors, 24 intervals, 8 mastery cases, 7 planner scenarios and 30 pack validation cases, all checked against the app build itself.
+· Added edge-case coverage for the stroke evaluator: empty input, single point, very short stroke, perfect tracing, low-score scribble and stroke-order hint codes.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP. Progress and imported packs stay on this device only.

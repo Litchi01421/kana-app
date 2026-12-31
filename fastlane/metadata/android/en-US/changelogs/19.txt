@@ -1,0 +1,10 @@
+v3.7.0 (versionCode 19)
+
+Added
+· First N5 word pack: a kid-friendly set of common N5 words with written form, kana reading, romaji, Chinese and English meanings, category, and an example sentence. Browse by category, tap to hear the reading, and review them in the word session.
+· Dictation by ear: alongside listening-to-pick-kana, a dictation mode plays a kana reading first, then the child writes that kana in the practice pad, with stroke-by-stroke feedback.
+
+Reliability
+· Stronger automated tests, static checks, and the coverage gate for the word and dictation modes.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP.

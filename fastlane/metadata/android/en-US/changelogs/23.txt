@@ -1,0 +1,11 @@
+v4.1.0 (versionCode 23)
+
+Added
+· Persistent content packs: imported word lists are stored on this device and survive app restarts. Re-importing the same pack overwrites it; packs can be removed at any time. Corrupt or invalid packs are not saved and are skipped.
+· Full four-language theater: example words, phrases, and per-beat glosses are translated into Traditional Chinese and Japanese, with no Simplified-Chinese fallback. The privacy policy and user agreement are translated into all four languages.
+· Pack note: imported packs are not included in progress backups; re-import after restoring a backup (the progress backup format is unchanged).
+
+Reliability
+· Unit tests for pack serialization, overwrite, corrupt-file tolerance, and restart reload; guards for four-language theater glosses and Simplified-Chinese leakage into Traditional Chinese; new device tests for pack persistence after restart and English theater glosses.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP. Packs are stored locally only and do not change built-in progress.

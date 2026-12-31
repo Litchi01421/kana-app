@@ -1,0 +1,23 @@
+Kana Adventure is a Japanese kana learning app for children aged 4–10. Forty-six animated mini-theater episodes, a writing dojo and science-based spaced review help kids master seion, dakuon, handakuon and yōon at their own pace.
+
+What's inside
+· 142 kana (seion / dakuon / handakuon / yōon), grouped by row; the next stage unlocks after mastery
+· 46 episodes × 8 beats: sound → word → interact → spell → phrase → interact → repeat → bye
+· Confusable-pair comparison cards (シ/ツ, ソ/ン, ぬ/め, ね/れ/わ …) for side-by-side study
+· Writing dojo: stroke-order tracing with per-stroke geometric scoring, replay and completion
+· Mini-games: whack-a-mole, memory flip, kana match-3 — review through play
+· Progress report: memory curve, per-row progress, accuracy and the last 7 days
+
+For children and parents
+· Guardian notice and consent gate on first launch; parent settings are protected by an arithmetic gate
+· Daily new-card / review limits, auto-speak, BGM and SFX toggles, reduce motion
+· Progress can be exported / imported as a local JSON file, so it survives device swaps
+· 44dp minimum touch targets, contrast guards; layouts adapt to tablets, landscape and large fonts
+
+Privacy and offline
+· 100% offline: no network permission, no account, no ads, no in-app purchases
+· 700+ voice clips and all art are bundled in the APK; it works in airplane mode
+· Learning data stays in the on-device SQLite database; system backup is disabled; strokes never leave the device
+· GPL-3.0 open source (non-commercial); no third-party analytics, crash reporting or push SDK
+
+v3.3.0: English UI added (switch between Simplified Chinese and English in Settings); tablet / landscape / 200% large-font accessibility adaptation; TalkBack content descriptions completed.

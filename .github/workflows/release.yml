@@ -1,0 +1,137 @@
+name: Release
+
+# 触发：推送形如 v*.*.* 的标签（如 v3.6.0）。
+# 流水线：单测 → 还原签名材料 → assembleRelease → 创建 GitHub Release 并上传 APK。
+# actions 版本与 .github/workflows/ci.yml 保持一致（checkout@v7 / setup-java@v6 / setup-gradle@v6）。
+# 标签约定：v*.*.*（如 v3.6.0）。
+# 发布说明：按仓库根 version.properties 的 versionCode 自动取 zh-CN changelog <vc>.txt；缺失则 job 失败。
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write # 创建 GitHub Release 与上传产物所需
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  unit-test:
+    name: Unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Unit tests (debug)
+        run: ./gradlew :app:testDebugUnitTest --no-daemon --console=plain
+
+  assemble-release:
+    name: Assemble release APK
+    needs: unit-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      # ---- 签名材料还原（密钥与口令只存 GitHub Secrets，严禁入库）----
+      # 需在仓库 Settings → Secrets and variables → Actions 配置以下四个 secret：
+      #   KANA_RELEASE_KEYSTORE  发布密钥库 .jks 的 base64 编码（生成：base64 -w0 release.jks）
+      #   KANA_STORE_PASSWORD    密钥库口令（对应 keystore.properties 的 storePassword）
+      #   KANA_KEY_ALIAS         密钥别名（对应 keyAlias）
+      #   KANA_KEY_PASSWORD      密钥口令（对应 keyPassword）
+      # 构建脚本读取顺序：环境变量 → 仓库根 keystore.properties；两者都缺时回退 debug 签名并告警，
+      # 该回退产物不得作为正式发布包。
+      - name: Restore release keystore from secrets
+        env:
+          KANA_RELEASE_KEYSTORE: ${{ secrets.KANA_RELEASE_KEYSTORE }}
+          KANA_STORE_PASSWORD: ${{ secrets.KANA_STORE_PASSWORD }}
+          KANA_KEY_ALIAS: ${{ secrets.KANA_KEY_ALIAS }}
+          KANA_KEY_PASSWORD: ${{ secrets.KANA_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          mkdir -p keystore
+          echo "$KANA_RELEASE_KEYSTORE" | base64 -d > keystore/release.jks
+          test -s keystore/release.jks
+          test -n "$KANA_STORE_PASSWORD"
+          test -n "$KANA_KEY_ALIAS"
+          test -n "$KANA_KEY_PASSWORD"
+          {
+            echo "storeFile=keystore/release.jks"
+            echo "storePassword=$KANA_STORE_PASSWORD"
+            echo "keyAlias=$KANA_KEY_ALIAS"
+            echo "keyPassword=$KANA_KEY_PASSWORD"
+          } > keystore.properties
+
+      - name: Assemble release APK
+        run: ./gradlew :app:assembleRelease --no-daemon --console=plain
+
+      - name: Upload release APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+  create-release:
+    name: Create GitHub Release
+    needs: assemble-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      # 发布说明按 version.properties 的 versionCode 自动取 fastlane/metadata/android/zh-CN/changelogs/<vc>.txt；
+      # 缺文件或为空则本 job 失败（避免发出去没有说明）。
+      - name: Prepare release notes
+        run: |
+          set -euo pipefail
+          VC="$(grep -E '^versionCode=' version.properties | cut -d= -f2 | tr -d '[:space:]')"
+          test -n "$VC"
+          NOTES="fastlane/metadata/android/zh-CN/changelogs/${VC}.txt"
+          test -s "$NOTES"
+          cp "$NOTES" release-body.md
+          echo "Prepared release notes for versionCode $VC:"
+          cat release-body.md
+
+      - name: Download release APK
+        uses: actions/download-artifact@v8
+        with:
+          name: release-apk
+          path: app/build/outputs/apk/release/
+
+      - name: Create Release and upload APK
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: ${{ github.ref_name }}
+          body_path: release-body.md
+          files: app/build/outputs/apk/release/app-release.apk
+          fail_on_unmatched_files: true

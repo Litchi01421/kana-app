@@ -1,0 +1,162 @@
+{
+  "app": "kana-app",
+  "schema": 2,
+  "appVersion": "4.4.0",
+  "exportedAt": 1790600000000,
+  "checksum": "sha256:ea03ce56c30adcce26387ca4b9076ef9b4570d15741dfd92e4fc6cfc38df5259",
+  "data": {
+    "cards": [
+      {
+        "cardId": "h3042:RECOG",
+        "d": 3.0,
+        "s": 12.0,
+        "dueAt": 1790000000000,
+        "reps": 4,
+        "lapses": 0,
+        "lastRating": 3,
+        "lastReviewedAt": 1789900000000
+      },
+      {
+        "cardId": "k:k25:RECOG",
+        "d": 3.25,
+        "s": 2.0,
+        "dueAt": 1790650000000,
+        "reps": 1,
+        "lapses": 0,
+        "lastRating": 2,
+        "lastReviewedAt": 1790510000000
+      },
+      {
+        "cardId": "s:s25:RECOG",
+        "d": 4.0,
+        "s": 3.5,
+        "dueAt": 1790800000000,
+        "reps": 2,
+        "lapses": 0,
+        "lastRating": 3,
+        "lastReviewedAt": 1790550000000
+      },
+      {
+        "cardId": "w:w01:RECOG",
+        "d": 5.25,
+        "s": 20.0,
+        "dueAt": 1790200000000,
+        "reps": 6,
+        "lapses": 0,
+        "lastRating": 4,
+        "lastReviewedAt": 1790150000000
+      },
+      {
+        "cardId": "w:w80:RECOG",
+        "d": 2.5,
+        "s": 1.5,
+        "dueAt": 1790700000000,
+        "reps": 1,
+        "lapses": 1,
+        "lastRating": 1,
+        "lastReviewedAt": 1790500000000
+      }
+    ],
+    "reviews": [
+      {
+        "ts": 1789900000000,
+        "day": "2026-09-20",
+        "cardId": "h3042:RECOG",
+        "skill": "RECOG",
+        "correct": true,
+        "rating": 3
+      },
+      {
+        "ts": 1790500000000,
+        "day": "2026-09-28",
+        "cardId": "w:w80:RECOG",
+        "skill": "RECOG",
+        "correct": false,
+        "rating": 1
+      },
+      {
+        "ts": 1790550000000,
+        "day": "2026-09-28",
+        "cardId": "s:s25:RECOG",
+        "skill": "RECOG",
+        "correct": true,
+        "rating": 3
+      }
+    ],
+    "settings": [
+      [
+        "bgm",
+        "1"
+      ],
+      [
+        "language",
+        "zh"
+      ],
+      [
+        "new_limit",
+        "6"
+      ],
+      [
+        "reduce_motion",
+        "0"
+      ],
+      [
+        "sfx",
+        "1"
+      ],
+      [
+        "speak",
+        "true"
+      ],
+      [
+        "theater_done",
+        "e01,e03"
+      ],
+      [
+        "theater_speed",
+        "1"
+      ],
+      [
+        "voice",
+        "standard"
+      ]
+    ],
+    "packs": [
+      {
+        "packId": "community-n5-addon",
+        "name": "社区补充包",
+        "version": "1.0.0",
+        "license": "CC BY-SA 4.0",
+        "entries": [
+          {
+            "id": "s-addon-01",
+            "type": "sentence",
+            "write": "猫がいます",
+            "kana": "ねこがいます",
+            "romaji": "neko ga imasu",
+            "cn": "有猫",
+            "en": "There is a cat"
+          },
+          {
+            "id": "w-addon-01",
+            "type": "word",
+            "write": "猫",
+            "kana": "ねこ",
+            "romaji": "neko",
+            "cn": "猫",
+            "en": "cat"
+          },
+          {
+            "id": "w-addon-02",
+            "type": "word",
+            "write": "犬",
+            "kana": "いぬ",
+            "romaji": "inu",
+            "cn": "狗",
+            "en": "dog"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,269 @@
+{
+ "schema": 1,
+ "note": "APP Backup.kt canonical()/checksum 与 WEB backup.ts 共用契约向量",
+ "double_oracle": [
+  [
+   3.0,
+   "3.0"
+  ],
+  [
+   12.0,
+   "12.0"
+  ],
+  [
+   0.1,
+   "0.1"
+  ],
+  [
+   0.001,
+   "0.001"
+  ],
+  [
+   0.0001,
+   "1.0E-4"
+  ],
+  [
+   10000000.0,
+   "1.0E7"
+  ],
+  [
+   1234567.0,
+   "1234567.0"
+  ],
+  [
+   12345678.0,
+   "1.2345678E7"
+  ],
+  [
+   12.5,
+   "12.5"
+  ],
+  [
+   0.85,
+   "0.85"
+  ],
+  [
+   20.0,
+   "20.0"
+  ],
+  [
+   4.75,
+   "4.75"
+  ],
+  [
+   1.5,
+   "1.5"
+  ]
+ ],
+ "vectors": [
+  {
+   "name": "app-sample",
+   "exportedAt": 1790300000000,
+   "appVersion": "4.3.0",
+   "cards": [
+    {
+     "cardId": "h3042:RECOG",
+     "d": 3.0,
+     "s": 12.0,
+     "dueAt": 1790000000000,
+     "reps": 4,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1789900000000
+    },
+    {
+     "cardId": "h3044:RECOG",
+     "d": 4.5,
+     "s": 2.5,
+     "dueAt": 1790100000000,
+     "reps": 1,
+     "lapses": 1,
+     "lastRating": 1,
+     "lastReviewedAt": 1790050000000
+    },
+    {
+     "cardId": "s:s01:RECOG",
+     "d": 2.0,
+     "s": 1.0,
+     "dueAt": 1790500000000,
+     "reps": 1,
+     "lapses": 0,
+     "lastRating": 2,
+     "lastReviewedAt": 1790400000000
+    },
+    {
+     "cardId": "w:w01:RECOG",
+     "d": 5.25,
+     "s": 20.0,
+     "dueAt": 1790200000000,
+     "reps": 6,
+     "lapses": 0,
+     "lastRating": 4,
+     "lastReviewedAt": 1790150000000
+    }
+   ],
+   "reviews": [
+    {
+     "ts": 1789900000000,
+     "day": "2026-09-20",
+     "cardId": "h3042:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 3
+    },
+    {
+     "ts": 1790050000000,
+     "day": "2026-09-22",
+     "cardId": "h3044:RECOG",
+     "skill": "RECOG",
+     "correct": false,
+     "rating": 1
+    },
+    {
+     "ts": 1790150000000,
+     "day": "2026-09-23",
+     "cardId": "w:w01:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 4
+    }
+   ],
+   "settings": {
+    "bgm": "1",
+    "language": "zh",
+    "new_limit": "6",
+    "reduce_motion": "0",
+    "sfx": "1",
+    "speak": "true",
+    "theater_done": "e01,e03",
+    "theater_speed": "1",
+    "voice": "standard"
+   },
+   "canonical": "schema=1\napp=kana-app\ncard|h3042:RECOG|3.0|12.0|1790000000000|4|0|3|1789900000000\ncard|h3044:RECOG|4.5|2.5|1790100000000|1|1|1|1790050000000\ncard|s:s01:RECOG|2.0|1.0|1790500000000|1|0|2|1790400000000\ncard|w:w01:RECOG|5.25|20.0|1790200000000|6|0|4|1790150000000\nreview|1789900000000|2026-09-20|h3042:RECOG|RECOG|1|3\nreview|1790050000000|2026-09-22|h3044:RECOG|RECOG|0|1\nreview|1790150000000|2026-09-23|w:w01:RECOG|RECOG|1|4\nset|bgm=1\nset|language=zh\nset|new_limit=6\nset|reduce_motion=0\nset|sfx=1\nset|speak=true\nset|theater_done=e01,e03\nset|theater_speed=1\nset|voice=standard\n",
+   "checksum": "sha256:2d26e35fb8fc85a1483c977b62fc49131e4c0eeccdd6b18b915042e5a26c136c"
+  },
+  {
+   "name": "web-sample",
+   "exportedAt": 1790400000000,
+   "appVersion": "4.3.0-web",
+   "cards": [
+    {
+     "cardId": "h3046:RECOG",
+     "d": 3.5,
+     "s": 4.0,
+     "dueAt": 1790450000000,
+     "reps": 2,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1790410000000
+    },
+    {
+     "cardId": "h3048:RECOG",
+     "d": 2.25,
+     "s": 0.5,
+     "dueAt": 1790430000000,
+     "reps": 1,
+     "lapses": 1,
+     "lastRating": 1,
+     "lastReviewedAt": 1790435000000
+    },
+    {
+     "cardId": "s:s02:RECOG",
+     "d": 6.0,
+     "s": 1.5,
+     "dueAt": 1790600000000,
+     "reps": 1,
+     "lapses": 0,
+     "lastRating": 4,
+     "lastReviewedAt": 1790420000000
+    },
+    {
+     "cardId": "w:w02:RECOG",
+     "d": 4.75,
+     "s": 8.0,
+     "dueAt": 1790700000000,
+     "reps": 3,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1790440000000
+    }
+   ],
+   "reviews": [
+    {
+     "ts": 1790420000000,
+     "day": "2026-09-26",
+     "cardId": "s:s02:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 4
+    },
+    {
+     "ts": 1790435000000,
+     "day": "2026-09-27",
+     "cardId": "h3048:RECOG",
+     "skill": "RECOG",
+     "correct": false,
+     "rating": 1
+    },
+    {
+     "ts": 1790440000000,
+     "day": "2026-09-27",
+     "cardId": "w:w02:RECOG",
+     "skill": "RECOG",
+     "correct": true,
+     "rating": 3
+    }
+   ],
+   "settings": {
+    "language": "en",
+    "new_limit": "4",
+    "reduce_motion": "1",
+    "review_limit": "20",
+    "speak": "false"
+   },
+   "canonical": "schema=1\napp=kana-app\ncard|h3046:RECOG|3.5|4.0|1790450000000|2|0|3|1790410000000\ncard|h3048:RECOG|2.25|0.5|1790430000000|1|1|1|1790435000000\ncard|s:s02:RECOG|6.0|1.5|1790600000000|1|0|4|1790420000000\ncard|w:w02:RECOG|4.75|8.0|1790700000000|3|0|3|1790440000000\nreview|1790420000000|2026-09-26|s:s02:RECOG|RECOG|1|4\nreview|1790435000000|2026-09-27|h3048:RECOG|RECOG|0|1\nreview|1790440000000|2026-09-27|w:w02:RECOG|RECOG|1|3\nset|language=en\nset|new_limit=4\nset|reduce_motion=1\nset|review_limit=20\nset|speak=false\n",
+   "checksum": "sha256:f73236e0479f83e2e8c26d10f098442208f5644d89d43f4951db0b946312d33c"
+  },
+  {
+   "name": "tricky-doubles",
+   "exportedAt": 1790500000000,
+   "appVersion": "4.3.0-oracle",
+   "cards": [
+    {
+     "cardId": "h304a:RECOG",
+     "d": 0.0001,
+     "s": 12345678.0,
+     "dueAt": 1790500000000,
+     "reps": 2,
+     "lapses": 0,
+     "lastRating": 2,
+     "lastReviewedAt": 1790490000000
+    },
+    {
+     "cardId": "h3050:RECOG",
+     "d": 1234567.0,
+     "s": 0.001,
+     "dueAt": 1790500000000,
+     "reps": 1,
+     "lapses": 0,
+     "lastRating": 3,
+     "lastReviewedAt": 1790490000000
+    },
+    {
+     "cardId": "h3052:RECOG",
+     "d": 0.85,
+     "s": 10000000.0,
+     "dueAt": 1790500000000,
+     "reps": 1,
+     "lapses": 0,
+     "lastRating": 4,
+     "lastReviewedAt": 1790490000000
+    }
+   ],
+   "reviews": [],
+   "settings": {},
+   "canonical": "schema=1\napp=kana-app\ncard|h304a:RECOG|1.0E-4|1.2345678E7|1790500000000|2|0|2|1790490000000\ncard|h3050:RECOG|1234567.0|0.001|1790500000000|1|0|3|1790490000000\ncard|h3052:RECOG|0.85|1.0E7|1790500000000|1|0|4|1790490000000\n",
+   "checksum": "sha256:ea46edaf3f02b2586179da7902726d59683b749abea6d5999bac86a50b5f8a70"
+  }
+ ]
+}

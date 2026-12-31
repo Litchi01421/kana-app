@@ -1,0 +1,6668 @@
+{
+ "schema": 1,
+ "note": "v4.6.0 内容包校验 golden：对每条 backup 调 decode()，expect=OK 或首个错误码（12 类 pack 错误码之一）；pack 校验先于 checksum，错误用例 checksum 为占位符。",
+ "cases": [
+  {
+   "name": "ok-one-pack",
+   "expect": "OK",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:ea03ce56c30adcce26387ca4b9076ef9b4570d15741dfd92e4fc6cfc38df5259",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "ok-empty-packs",
+   "expect": "OK",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:1dbf0a6080496311e8a5c6719d2827290f171aba3b689088d131bfc2ff9bedb9",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": []
+    }
+   }
+  },
+  {
+   "name": "ok-no-packs-field",
+   "expect": "OK",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:1dbf0a6080496311e8a5c6719d2827290f171aba3b689088d131bfc2ff9bedb9",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "name": "packs-not-array",
+   "expect": "backup_err_packs_not_array",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": {
+      "packId": "x"
+     }
+    }
+   }
+  },
+  {
+   "name": "packs-null",
+   "expect": "backup_err_packs_not_array",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": null
+    }
+   }
+  },
+  {
+   "name": "too-many-packs",
+   "expect": "backup_err_too_many_packs",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "p00",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e0",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p01",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e1",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p02",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e2",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p03",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e3",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p04",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e4",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p05",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e5",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p06",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e6",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p07",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e7",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p08",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e8",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p09",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e9",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p10",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e10",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p11",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e11",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p12",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e12",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p13",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e13",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p14",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e14",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p15",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e15",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p16",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e16",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p17",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e17",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p18",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e18",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p19",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e19",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      },
+      {
+       "packId": "p20",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e20",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-not-object",
+   "expect": "backup_err_pack_not_object",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      "not-a-pack"
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-id-missing",
+   "expect": "backup_err_pack_id",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-id-blank",
+   "expect": "backup_err_pack_id",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "   ",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-id-too-long",
+   "expect": "backup_err_pack_id",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "ppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-id-pipe",
+   "expect": "backup_err_pack_id",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "a|b",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-id-newline",
+   "expect": "backup_err_pack_id",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "a\nb",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-dup",
+   "expect": "backup_err_pack_dup",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      },
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e2",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-name-empty",
+   "expect": "backup_err_pack_field",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-version-too-long",
+   "expect": "backup_err_pack_field",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-license-pipe",
+   "expect": "backup_err_pack_field",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "MIT|X",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "w-addon-01",
+         "type": "word",
+         "write": "猫",
+         "kana": "ねこ",
+         "romaji": "neko",
+         "cn": "猫",
+         "en": "cat"
+        },
+        {
+         "id": "s-addon-01",
+         "type": "sentence",
+         "write": "猫がいます",
+         "kana": "ねこがいます",
+         "romaji": "neko ga imasu",
+         "cn": "有猫",
+         "en": "There is a cat"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-entries-missing",
+   "expect": "backup_err_pack_entries",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-entries-not-array",
+   "expect": "backup_err_pack_entries",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": {
+        "a": 1
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-entries-empty",
+   "expect": "backup_err_pack_entries",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "pack-entries-too-many",
+   "expect": "backup_err_pack_entries",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e0",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e1",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e2",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e3",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e4",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e5",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e6",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e7",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e8",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e9",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e10",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e11",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e12",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e13",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e14",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e15",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e16",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e17",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e18",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e19",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e20",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e21",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e22",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e23",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e24",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e25",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e26",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e27",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e28",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e29",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e30",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e31",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e32",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e33",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e34",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e35",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e36",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e37",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e38",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e39",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e40",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e41",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e42",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e43",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e44",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e45",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e46",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e47",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e48",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e49",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e50",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e51",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e52",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e53",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e54",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e55",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e56",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e57",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e58",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e59",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e60",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e61",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e62",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e63",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e64",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e65",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e66",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e67",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e68",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e69",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e70",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e71",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e72",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e73",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e74",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e75",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e76",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e77",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e78",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e79",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e80",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e81",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e82",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e83",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e84",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e85",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e86",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e87",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e88",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e89",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e90",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e91",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e92",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e93",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e94",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e95",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e96",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e97",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e98",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e99",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e100",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e101",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e102",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e103",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e104",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e105",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e106",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e107",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e108",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e109",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e110",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e111",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e112",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e113",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e114",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e115",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e116",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e117",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e118",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e119",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e120",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e121",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e122",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e123",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e124",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e125",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e126",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e127",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e128",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e129",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e130",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e131",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e132",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e133",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e134",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e135",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e136",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e137",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e138",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e139",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e140",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e141",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e142",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e143",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e144",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e145",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e146",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e147",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e148",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e149",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e150",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e151",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e152",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e153",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e154",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e155",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e156",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e157",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e158",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e159",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e160",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e161",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e162",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e163",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e164",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e165",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e166",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e167",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e168",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e169",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e170",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e171",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e172",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e173",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e174",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e175",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e176",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e177",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e178",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e179",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e180",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e181",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e182",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e183",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e184",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e185",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e186",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e187",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e188",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e189",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e190",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e191",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e192",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e193",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e194",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e195",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e196",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e197",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e198",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e199",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e200",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-not-object",
+   "expect": "backup_err_pack_entry_not_object",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        "x"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-id-empty",
+   "expect": "backup_err_pack_entry_id",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-id-too-long",
+   "expect": "backup_err_pack_entry_id",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-id-newline",
+   "expect": "backup_err_pack_entry_id",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e\n1",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-dup",
+   "expect": "backup_err_pack_entry_dup",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "e1",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        },
+        {
+         "id": "e1",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-type-bad",
+   "expect": "backup_err_pack_entry_type",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "grammar",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-kana-empty",
+   "expect": "backup_err_pack_entry_field",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-cn-newline",
+   "expect": "backup_err_pack_entry_field",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "a\nb",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-romaji-pipe",
+   "expect": "backup_err_pack_entry_field",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "a|b",
+         "cn": "狗",
+         "en": "dog"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "entry-en-too-long",
+   "expect": "backup_err_pack_entry_field",
+   "backup": {
+    "app": "kana-app",
+    "schema": 2,
+    "appVersion": "4.4.0",
+    "exportedAt": 1790600000000,
+    "checksum": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+    "data": {
+     "cards": [
+      {
+       "cardId": "h3042:RECOG",
+       "d": 3.0,
+       "s": 12.0,
+       "dueAt": 1790000000000,
+       "reps": 4,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1789900000000
+      },
+      {
+       "cardId": "k:k25:RECOG",
+       "d": 3.25,
+       "s": 2.0,
+       "dueAt": 1790650000000,
+       "reps": 1,
+       "lapses": 0,
+       "lastRating": 2,
+       "lastReviewedAt": 1790510000000
+      },
+      {
+       "cardId": "s:s25:RECOG",
+       "d": 4.0,
+       "s": 3.5,
+       "dueAt": 1790800000000,
+       "reps": 2,
+       "lapses": 0,
+       "lastRating": 3,
+       "lastReviewedAt": 1790550000000
+      },
+      {
+       "cardId": "w:w01:RECOG",
+       "d": 5.25,
+       "s": 20.0,
+       "dueAt": 1790200000000,
+       "reps": 6,
+       "lapses": 0,
+       "lastRating": 4,
+       "lastReviewedAt": 1790150000000
+      },
+      {
+       "cardId": "w:w80:RECOG",
+       "d": 2.5,
+       "s": 1.5,
+       "dueAt": 1790700000000,
+       "reps": 1,
+       "lapses": 1,
+       "lastRating": 1,
+       "lastReviewedAt": 1790500000000
+      }
+     ],
+     "reviews": [
+      {
+       "ts": 1789900000000,
+       "day": "2026-09-20",
+       "cardId": "h3042:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      },
+      {
+       "ts": 1790500000000,
+       "day": "2026-09-28",
+       "cardId": "w:w80:RECOG",
+       "skill": "RECOG",
+       "correct": false,
+       "rating": 1
+      },
+      {
+       "ts": 1790550000000,
+       "day": "2026-09-28",
+       "cardId": "s:s25:RECOG",
+       "skill": "RECOG",
+       "correct": true,
+       "rating": 3
+      }
+     ],
+     "settings": [
+      [
+       "bgm",
+       "1"
+      ],
+      [
+       "language",
+       "zh"
+      ],
+      [
+       "new_limit",
+       "6"
+      ],
+      [
+       "reduce_motion",
+       "0"
+      ],
+      [
+       "sfx",
+       "1"
+      ],
+      [
+       "speak",
+       "true"
+      ],
+      [
+       "theater_done",
+       "e01,e03"
+      ],
+      [
+       "theater_speed",
+       "1"
+      ],
+      [
+       "voice",
+       "standard"
+      ]
+     ],
+     "packs": [
+      {
+       "packId": "community-n5-addon",
+       "name": "社区补充包",
+       "version": "1.0.0",
+       "license": "CC BY-SA 4.0",
+       "entries": [
+        {
+         "id": "w-addon-02",
+         "type": "word",
+         "write": "犬",
+         "kana": "いぬ",
+         "romaji": "inu",
+         "cn": "狗",
+         "en": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  }
+ ]
+}

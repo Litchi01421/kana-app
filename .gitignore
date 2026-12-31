@@ -1,0 +1,42 @@
+# ---- Gradle / Android ----
+build/
+.gradle/
+.kotlin/
+local.properties
+*.iml
+.idea/
+captures/
+*.apk
+*.aab
+*.dex
+*.class
+
+# ---- 签名与密钥（严禁入库）----
+keystore.properties
+*.jks
+*.keystore
+keystore/
+
+# ---- 日志 ----
+*.log
+
+# ---- Python 缓存与生成中间产物（可由 tools/ 下脚本重建）----
+__pycache__/
+*.pyc
+tools/tts_cache/
+tools/tts_cache2/
+tools/tts_extra_cache/
+tools/audio_tmp/
+tools/kvg_cache/
+tools/art_gen/raw/
+tools/art_v2/raw/
+tools/art_v3/raw/
+tools/art_v3/raw_sheets/
+tools/art_v3/anim3/
+
+# ---- OS / 编辑器 ----
+.DS_Store
+Thumbs.db
+
+# ---- 本地归档 / 证据暂存（不进仓库）----
+artifacts/

@@ -1,0 +1,8 @@
+v4.9.0 (versionCode 31)
+
+Improvements
+· Engineering quality hardening: added a pure JVM structure guard (per-file line caps, zero debug printing and TODOs in main sources) to stop files from growing larger in later iterations.
+· Raised the coverage gate from 18% to 20% (measured line coverage 23.0%).
+· CI workflows now use concurrency control: newer commits on the same branch cancel old CI / CodeQL runs, while Release runs are never interrupted.
+
+Privacy: 100% offline — no network permission, no account, no ads, no in-app purchases; progress and custom words stay on this device only.

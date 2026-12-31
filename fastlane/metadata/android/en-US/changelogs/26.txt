@@ -1,0 +1,8 @@
+v4.4.0 (versionCode 26)
+
+Improved
+· Progress backups upgraded to SCHEMA 2: imported content packs now export and restore with the backup. Backups from older and newer versions are recognized, and the cross-platform rules stay aligned with the Web version.
+· Drill sessions only update the card's FSRS state and no longer write review records, so today's accuracy and streak counts keep the same basis; weak cards come back earlier.
+· Expanded the N5 pack to 80 words, 25 sentences, and 30 kanji across the existing 11 categories.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP. Progress and imported packs stay on this device only.

@@ -1,0 +1,7 @@
+v5.0.0 (versionCode 32)
+
+Release milestone
+· Dual-track work since v4.2: the native Android learning loop and the Web PWA iterate in parallel (separate repositories), sharing content, translations, audio, art and backup JSON.
+· This release: rewritten, trimmed README (all screenshots and device photos kept); version unified to 5.0.0; no feature changes.
+
+Privacy: 100% offline — no network permission, no account, no ads, no in-app purchases; progress and custom words stay on this device only.

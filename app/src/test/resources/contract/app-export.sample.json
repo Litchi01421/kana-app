@@ -1,0 +1,115 @@
+{
+  "app": "kana-app",
+  "schema": 1,
+  "appVersion": "4.3.0",
+  "exportedAt": 1790300000000,
+  "checksum": "sha256:2d26e35fb8fc85a1483c977b62fc49131e4c0eeccdd6b18b915042e5a26c136c",
+  "data": {
+    "cards": [
+      {
+        "cardId": "h3042:RECOG",
+        "d": 3.0,
+        "s": 12.0,
+        "dueAt": 1790000000000,
+        "reps": 4,
+        "lapses": 0,
+        "lastRating": 3,
+        "lastReviewedAt": 1789900000000
+      },
+      {
+        "cardId": "h3044:RECOG",
+        "d": 4.5,
+        "s": 2.5,
+        "dueAt": 1790100000000,
+        "reps": 1,
+        "lapses": 1,
+        "lastRating": 1,
+        "lastReviewedAt": 1790050000000
+      },
+      {
+        "cardId": "s:s01:RECOG",
+        "d": 2.0,
+        "s": 1.0,
+        "dueAt": 1790500000000,
+        "reps": 1,
+        "lapses": 0,
+        "lastRating": 2,
+        "lastReviewedAt": 1790400000000
+      },
+      {
+        "cardId": "w:w01:RECOG",
+        "d": 5.25,
+        "s": 20.0,
+        "dueAt": 1790200000000,
+        "reps": 6,
+        "lapses": 0,
+        "lastRating": 4,
+        "lastReviewedAt": 1790150000000
+      }
+    ],
+    "reviews": [
+      {
+        "ts": 1789900000000,
+        "day": "2026-09-20",
+        "cardId": "h3042:RECOG",
+        "skill": "RECOG",
+        "correct": true,
+        "rating": 3
+      },
+      {
+        "ts": 1790050000000,
+        "day": "2026-09-22",
+        "cardId": "h3044:RECOG",
+        "skill": "RECOG",
+        "correct": false,
+        "rating": 1
+      },
+      {
+        "ts": 1790150000000,
+        "day": "2026-09-23",
+        "cardId": "w:w01:RECOG",
+        "skill": "RECOG",
+        "correct": true,
+        "rating": 4
+      }
+    ],
+    "settings": [
+      [
+        "bgm",
+        "1"
+      ],
+      [
+        "language",
+        "zh"
+      ],
+      [
+        "new_limit",
+        "6"
+      ],
+      [
+        "reduce_motion",
+        "0"
+      ],
+      [
+        "sfx",
+        "1"
+      ],
+      [
+        "speak",
+        "true"
+      ],
+      [
+        "theater_done",
+        "e01,e03"
+      ],
+      [
+        "theater_speed",
+        "1"
+      ],
+      [
+        "voice",
+        "standard"
+      ]
+    ]
+  }
+}

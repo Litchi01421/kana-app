@@ -1,0 +1,36 @@
+{
+  "spec": "kana-content-pack/v1",
+  "packId": "kana-sample-addon",
+  "name": "示例补充包（演示）",
+  "version": "1.0.0",
+  "license": "CC BY-SA 4.0",
+  "entries": [
+    {
+      "id": "addon-w01",
+      "type": "word",
+      "kana": "あめ",
+      "romaji": "ame",
+      "write": "飴",
+      "cn": "糖果",
+      "en": "candy"
+    },
+    {
+      "id": "addon-s01",
+      "type": "sentence",
+      "kana": "あめをたべます",
+      "romaji": "ame o tabemasu",
+      "write": "飴を食べます",
+      "cn": "我吃糖果",
+      "en": "I eat candy"
+    },
+    {
+      "id": "addon-k01",
+      "type": "kanji",
+      "kana": "やま",
+      "romaji": "yama",
+      "write": "山",
+      "cn": "山",
+      "en": "mountain"
+    }
+  ]
+}

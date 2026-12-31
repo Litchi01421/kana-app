@@ -1,0 +1,7 @@
+v4.3.0 (versionCode 25)
+
+Improved
+· Strengthened progress-backup validation and cross-platform consistency: the canonical text and checksum rules match the Web version, so exports from either side can be recognized and verified consistently.
+· Added backup interop regression guards covering special decimal formatting and both APP / Web export samples, preventing this class of compatibility issue from recurring.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP. Progress and imported packs stay on this device only.

@@ -1,0 +1,10 @@
+v3.3.0 (versionCode 15)
+
+Added
+· English UI (i18n phase 1): switch between Simplified Chinese and English in Settings.
+
+Accessibility
+· Layout adaptation for tablets, landscape and 200% large fonts.
+· TalkBack content descriptions completed.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP.

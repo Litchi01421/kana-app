@@ -1,0 +1,44 @@
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      gradle-deps:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 5
+    # v4.1.0：major 版本升级（AGP / Kotlin / Gradle / Compose / Robolectric 等）属破坏性工具链迁移，
+    # 需单独评估与迁移，不在常规周更中跟进；semver-major 升级一律忽略。
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major
+      # v4.1.0（续 PR #1/#2 关闭决策）：构建工具链是耦合版本组（Kotlin 2.5 已移除
+      # `kotlinOptions { jvmTarget = "17" }` 字符串 DSL；AGP 8.13 要求 Gradle 8.13+），
+      # minor 区间内的升级同样会打断构建脚本，故整组忽略，留待专门的工具链升级节点。
+      # 其余可独立验证的依赖（Robolectric / core-ktx 等）仍会按周提出 PR 并由 CI 验证。
+      - dependency-name: "com.android.application"
+      - dependency-name: "org.jetbrains.kotlin.android"
+      - dependency-name: "org.jetbrains.kotlin.plugin.compose"
+      - dependency-name: "gradle"
+      - dependency-name: "gradle-wrapper"
+      # PR #3 关闭决策：core-ktx 1.20 要求 compileSdk>=37 + AGP>=9.1；Robolectric 4.18 带入新版 androidx 传递依赖，
+      # 同样被当前 AGP 8.5.2 / compileSdk 34 工具链卡住，一并忽略至工具链升级节点。
+      - dependency-name: "androidx.core:core-ktx"
+      - dependency-name: "org.robolectric:robolectric"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns:
+          - "*"
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-major

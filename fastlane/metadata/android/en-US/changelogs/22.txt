@@ -1,0 +1,11 @@
+v4.0.0 (versionCode 22)
+
+Added
+· Export learning data: export kana, words, sentences, kanji, and your mastery to an Anki deck (TSV, UTF-8 BOM) or a progress CSV. Files are saved locally through the system picker, are never uploaded, and need no storage permission.
+· Open content pack format: the kana-content-pack/v1 JSON spec (packId / name / version / license required; word / sentence / kanji entry types). Import the bundled sample pack with one tap, or pick a local file. Validation reports missing license, duplicate IDs, ID conflicts, overlong fields, and invalid types with clear messages.
+· Reproducible build: the README documents the JDK 17, SDK, Gradle 8.9, and --no-daemon build steps and artifact checksum notes.
+
+Reliability
+· Unit tests for export format, content-pack validation positive/negative cases, and four-language key-set and error-code consistency; new device tests for export saving, pack import, and invalid-pack rejection.
+
+Privacy: 100% offline, no network permission, no account, no ads, no IAP. Imported content applies to this session only and does not change built-in progress.

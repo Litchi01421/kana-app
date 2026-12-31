@@ -1,0 +1,24 @@
+# detekt 配置（v3.6.0）：基于默认规则集（buildUponDefaultConfig = true），
+# 这里只放开与 Jetpack Compose / 现有风格冲突的少量检查；存量问题入 detekt-baseline.xml，
+# 新写代码必须 0 新问题。
+
+build:
+  maxIssues: 0
+  excludeCorrectable: false
+
+style:
+  MaxLineLength:
+    active: false
+  MagicNumber:
+    active: false
+  UnusedPrivateMember:
+    ignoreAnnotated:
+      - "androidx.compose.runtime.Composable"
+
+complexity:
+  LongMethod:
+    active: false
+  LongParameterList:
+    active: false
+  CognitiveComplexMethod:
+    active: false
